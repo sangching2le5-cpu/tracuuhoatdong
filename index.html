@@ -3,433 +3,370 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STUDENT ACTIVITY LOOKUP – KHOA NGOẠI NGỮ | CẦN THƠ COLLEGE</title>
-    <!-- Font Inter -->
+    <title>STUDENT ACTIVITY LOOKUP – Khoa Ngoại ngữ | Cần Thơ College</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phông chữ Inter hiện đại -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            50: '#f0f4f8',
-                            100: '#d9e2ec',
-                            200: '#bcccdc',
-                            300: '#9fb3c8',
-                            400: '#829ab1',
-                            500: '#627d98',
-                            600: '#486581',
-                            700: '#334e68',
-                            800: '#243b53',
-                            900: '#102a43',
-                            950: '#0a1c2e',
-                        },
-                        pastel: {
-                            50: '#f4f9fc',
-                            100: '#e6f2fa',
-                            200: '#cce4f4',
-                            300: '#a3cfec',
-                            400: '#72b3e0',
-                            500: '#4793cc',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* Tùy chỉnh thanh cuộn và hiệu ứng chuyển trang mượt mà */
         body {
-            background-color: #f4f7fb;
-            color: #102a43;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
         }
+        /* Custom scrollbar tinh tế */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Hiệu ứng chuyển cảnh mượt mà */
         .fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
+            animation: fadeIn 0.3s ease-in-out;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .card-shadow {
-            box-shadow: 0 4px 20px -2px rgba(16, 42, 67, 0.06), 0 2px 6px -1px rgba(16, 42, 67, 0.04);
-        }
-        .table-scroll::-webkit-scrollbar {
-            height: 6px;
-            width: 6px;
-        }
-        .table-scroll::-webkit-scrollbar-track {
-            background: #f0f4f8;
-            border-radius: 4px;
-        }
-        .table-scroll::-webkit-scrollbar-thumb {
-            background: #bcccdc;
-            border-radius: 4px;
-        }
-        .table-scroll::-webkit-scrollbar-thumb:hover {
-            background: #829ab1;
+        /* Biểu đồ cột CSS */
+        .bar-transition {
+            transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1), width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased">
 
     <!-- HEADER -->
-    <header class="bg-navy-900 text-white sticky top-0 z-50 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Logo chữ và tên khoa -->
-                <button onclick="navigateTo('home')" class="flex items-center space-x-3 text-left group focus:outline-none">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-pastel-200 text-navy-900 flex items-center justify-center font-extrabold text-lg sm:text-xl shadow-inner group-hover:bg-white transition-colors">
-                        NN
-                    </div>
-                    <div>
-                        <div class="font-bold text-sm sm:text-base tracking-wide leading-tight text-white">
-                            KHOA NGOẠI NGỮ
-                        </div>
-                        <div class="text-[11px] sm:text-xs text-pastel-200 font-medium tracking-wider uppercase">
-                            Cần Thơ College • Lớp TAB – K50
-                        </div>
-                    </div>
-                </button>
+    <header class="bg-[#0f2942] text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo chữ & Tên Khoa -->
+            <button onclick="navigateTo('home')" class="flex items-center space-x-3 text-left focus:outline-none group">
+                <div class="w-10 h-10 rounded-xl bg-sky-200/20 border border-sky-200/30 flex items-center justify-center font-extrabold text-sky-100 text-lg tracking-tight group-hover:bg-sky-200/30 transition">
+                    NN
+                </div>
+                <div>
+                    <div class="font-bold text-sm sm:text-base tracking-wide leading-tight text-white">KHOA NGOẠI NGỮ</div>
+                    <div class="text-xs text-sky-200 font-medium">Cần Thơ College • Lớp TAB – K50</div>
+                </div>
+            </button>
 
-                <!-- Navigation -->
-                <nav class="flex items-center space-x-1 sm:space-x-2">
-                    <button id="nav-home" onclick="navigateTo('home')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-navy-800 text-white border border-navy-700">
-                        Tra cứu
-                    </button>
-                    <button id="nav-stats" onclick="navigateTo('stats')" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-pastel-100 hover:bg-navy-800 hover:text-white border border-transparent">
-                        Thống kê
-                    </button>
-                </nav>
-            </div>
+            <!-- Thanh điều hướng -->
+            <nav class="flex items-center space-x-1 sm:space-x-2">
+                <button id="nav-home" onclick="navigateTo('home')" class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition bg-white/15 text-white">
+                    Tra cứu
+                </button>
+                <button id="nav-stats" onclick="navigateTo('stats')" class="px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition text-sky-100 hover:bg-white/10 hover:text-white">
+                    Thống kê
+                </button>
+            </nav>
         </div>
     </header>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
-        <!-- VIEW 1: TRANG CHỦ (TRA CỨU) -->
-        <section id="view-home" class="fade-in">
-            <div class="max-w-3xl mx-auto text-center pt-6 sm:pt-14 pb-10">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pastel-100 text-navy-800 text-xs font-semibold mb-5 border border-pastel-200">
-                    <span class="w-2 h-2 rounded-full bg-navy-700"></span>
-                    HỆ THỐNG DỮ LIỆU ĐÃ ĐỐI CHIẾU • KHỚP 350/350 LƯỢT
-                </div>
-                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 tracking-tight leading-tight mb-4">
+        <!-- 1. TRANG CHỦ (TRA CỨU) -->
+        <section id="view-home" class="fade-in max-w-3xl mx-auto">
+            <div class="text-center mb-8 sm:mb-10 pt-4 sm:pt-8">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-[#0f2942] mb-4 border border-sky-200">
+                    Hệ thống tra cứu nội bộ • K50
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0f2942] tracking-tight mb-3">
                     STUDENT ACTIVITY LOOKUP
                 </h1>
-                <p class="text-sm sm:text-base text-navy-600 max-w-xl mx-auto mb-8 leading-relaxed">
-                    Tra cứu thông tin điểm danh và danh sách hoạt động rèn luyện dành cho sinh viên lớp TAB – K50, Khoa Ngoại ngữ, Trường Cao đẳng Cần Thơ.
+                <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto">
+                    Tra cứu điểm danh và danh sách hoạt động rèn luyện dành cho sinh viên lớp TAB – K50, Khoa Ngoại ngữ, Cần Thơ College.
                 </p>
+            </div>
 
-                <!-- Search Card -->
-                <div class="bg-white rounded-2xl p-4 sm:p-6 card-shadow border border-navy-100 max-w-2xl mx-auto">
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <div class="relative flex-grow">
-                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                <svg class="h-5 w-5 text-navy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                                </svg>
-                            </div>
-                            <input
-                                type="text"
-                                id="mssv-input"
-                                placeholder="Nhập mã số sinh viên, ví dụ: 25C05056"
-                                autocomplete="off"
-                                class="w-full pl-11 pr-4 py-3.5 text-sm sm:text-base bg-navy-50/70 border border-navy-200 rounded-xl text-navy-900 placeholder-navy-400 focus:outline-none focus:ring-2 focus:ring-navy-700 focus:border-navy-700 transition-all uppercase font-medium"
-                            >
-                        </div>
-                        <button
-                            id="search-btn"
-                            onclick="handleSearch()"
-                            class="px-7 py-3.5 bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-                        >
-                            <span>TRA CỨU</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                            </svg>
-                        </button>
+            <!-- Khung tìm kiếm chính -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200/80 p-6 sm:p-8 mb-8">
+                <label for="mssv-input" class="block text-sm font-semibold text-[#0f2942] mb-2">
+                    Mã số sinh viên (MSSV)
+                </label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <input
+                            type="text"
+                            id="mssv-input"
+                            placeholder="Nhập mã số sinh viên, ví dụ: 25C05056"
+                            autocomplete="off"
+                            class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0f2942] focus:border-[#0f2942] text-base transition uppercase font-medium"
+                        />
                     </div>
-
-                    <!-- Error Message Box (Không dùng alert) -->
-                    <div id="search-error" class="hidden mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-center gap-2.5 text-left">
-                        <svg class="w-5 h-5 flex-shrink-0 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    <button
+                        id="search-btn"
+                        onclick="handleSearch()"
+                        class="px-8 py-3.5 rounded-xl bg-[#0f2942] hover:bg-[#1a3e63] active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-sm transition whitespace-nowrap flex items-center justify-center gap-2"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
-                        <span>Không tìm thấy sinh viên. Vui lòng kiểm tra lại mã số sinh viên.</span>
-                    </div>
-
-                    <!-- Gợi ý nhanh -->
-                    <div class="mt-4 pt-4 border-t border-navy-50 flex flex-wrap items-center justify-center gap-2 text-xs text-navy-500">
-                        <span>Thử nhanh:</span>
-                        <button onclick="quickLookup('25C05056')" class="px-2.5 py-1 rounded-md bg-pastel-100 text-navy-800 hover:bg-pastel-200 font-semibold transition-colors">25C05056</button>
-                        <button onclick="quickLookup('25C05077')" class="px-2.5 py-1 rounded-md bg-pastel-100 text-navy-800 hover:bg-pastel-200 font-semibold transition-colors">25C05077</button>
-                        <button onclick="quickLookup('25C05088')" class="px-2.5 py-1 rounded-md bg-pastel-100 text-navy-800 hover:bg-pastel-200 font-semibold transition-colors">25C05088</button>
-                        <button onclick="quickLookup('25C05140')" class="px-2.5 py-1 rounded-md bg-pastel-100 text-navy-800 hover:bg-pastel-200 font-semibold transition-colors">25C05140</button>
-                    </div>
+                        TRA CỨU
+                    </button>
                 </div>
 
-                <!-- Mini Overview Stats -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-10">
-                    <div class="bg-white rounded-xl p-4 card-shadow border border-navy-100">
-                        <div class="text-2xl sm:text-3xl font-extrabold text-navy-900" id="home-stat-students">49</div>
-                        <div class="text-xs font-medium text-navy-500 mt-1">Tổng sinh viên</div>
+                <!-- Thông báo lỗi (không dùng alert) -->
+                <div id="search-error" class="hidden mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-center gap-2.5 fade-in">
+                    <svg class="w-5 h-5 text-rose-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Không tìm thấy sinh viên. Vui lòng kiểm tra lại mã số sinh viên.</span>
+                </div>
+
+                <!-- Gợi ý nhỏ -->
+                <div class="mt-5 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <span>Nhấn <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-700 font-semibold">Enter</kbd> để tìm kiếm nhanh</span>
+                    <div class="flex items-center gap-2">
+                        <span>Thử nhanh:</span>
+                        <button onclick="quickSearch('25C05056')" class="text-[#0f2942] hover:underline font-medium">25C05056</button>
+                        <span>•</span>
+                        <button onclick="quickSearch('25C05077')" class="text-[#0f2942] hover:underline font-medium">25C05077</button>
+                        <span>•</span>
+                        <button onclick="quickSearch('25C05140')" class="text-[#0f2942] hover:underline font-medium">25C05140</button>
                     </div>
-                    <div class="bg-white rounded-xl p-4 card-shadow border border-navy-100">
-                        <div class="text-2xl sm:text-3xl font-extrabold text-navy-900" id="home-stat-activities">28</div>
-                        <div class="text-xs font-medium text-navy-500 mt-1">Hoạt động</div>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 card-shadow border border-navy-100">
-                        <div class="text-2xl sm:text-3xl font-extrabold text-navy-900" id="home-stat-participations">350</div>
-                        <div class="text-xs font-medium text-navy-500 mt-1">Lượt tham gia</div>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 card-shadow border border-navy-100">
-                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700" id="home-stat-diff">0</div>
-                        <div class="text-xs font-medium text-navy-500 mt-1">Sai lệch đối chiếu</div>
-                    </div>
+                </div>
+            </div>
+
+            <!-- Thẻ tóm tắt dữ liệu hệ thống -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 text-center">
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-[#0f2942]" id="home-total-students">49</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Sinh viên</div>
+                </div>
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-[#0f2942]" id="home-total-activities">28</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Hoạt động</div>
+                </div>
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-[#0f2942]" id="home-total-participations">350</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Tổng lượt tham gia</div>
                 </div>
             </div>
         </section>
 
-        <!-- VIEW 2: KẾT QUẢ TRA CỨU CÁ NHÂN -->
+        <!-- 2. TRANG KẾT QUẢ TRA CỨU CÁ NHÂN -->
         <section id="view-result" class="hidden fade-in">
             <!-- Nút quay lại -->
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-navy-200 text-navy-800 hover:bg-navy-50 text-sm font-semibold shadow-sm transition-colors">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-[#0f2942] font-semibold text-sm hover:bg-slate-50 shadow-sm transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                     </svg>
                     Quay lại trang tra cứu
                 </button>
-                <div class="text-xs text-navy-500 font-medium">
-                    Dữ liệu cập nhật đến ngày 22/12/2026
-                </div>
+                <span class="text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full font-medium">
+                    Dữ liệu đối chiếu khớp 350/350 lượt
+                </span>
             </div>
 
             <!-- Thẻ thông tin sinh viên -->
-            <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 card-shadow mb-6 relative overflow-hidden">
-                <div class="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 rounded-full bg-pastel-400/10 pointer-events-none"></div>
-                <div class="absolute bottom-0 left-1/3 -mb-12 w-36 h-36 rounded-full bg-white/5 pointer-events-none"></div>
-
-                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="bg-gradient-to-br from-[#0f2942] to-[#1a436b] text-white rounded-2xl shadow-lg p-6 sm:p-8 mb-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-800 border border-navy-700 text-pastel-200 text-xs font-semibold mb-3">
-                            <span>HỒ SƠ HOẠT ĐỘNG SINH VIÊN</span>
+                        <div class="inline-flex items-center px-2.5 py-1 rounded-md bg-sky-200/20 text-sky-100 text-xs font-semibold tracking-wider uppercase mb-2">
+                            Hồ sơ hoạt động rèn luyện
                         </div>
-                        <h2 id="res-name" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white mb-2">
-                            --
+                        <h2 id="res-name" class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+                            Tên Sinh Viên
                         </h2>
-                        <div class="flex flex-wrap items-center gap-3 text-sm text-pastel-100">
-                            <span class="bg-navy-800/80 px-3 py-1 rounded-lg border border-navy-700 font-mono font-semibold">
-                                MSSV: <span id="res-mssv" class="text-white">--</span>
-                            </span>
-                            <span class="bg-navy-800/80 px-3 py-1 rounded-lg border border-navy-700">
-                                Lớp TAB – K50 • Khoa Ngoại ngữ
-                            </span>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sky-100 text-sm sm:text-base font-medium">
+                            <span>MSSV: <strong id="res-mssv" class="text-white tracking-wide">25C05000</strong></span>
+                            <span class="hidden sm:inline text-sky-300/60">•</span>
+                            <span>Lớp: <strong class="text-white">TAB – K50</strong></span>
+                            <span class="hidden sm:inline text-sky-300/60">•</span>
+                            <span>Khoa Ngoại ngữ</span>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap gap-3 sm:gap-4">
-                        <div class="bg-white text-navy-900 rounded-xl px-5 py-4 min-w-[130px] text-center shadow-sm">
-                            <div id="res-total" class="text-3xl sm:text-4xl font-extrabold leading-none text-navy-900">0</div>
-                            <div class="text-xs font-semibold text-navy-500 mt-1.5 uppercase tracking-wide">Tổng lượt tham gia</div>
+                    <!-- Chỉ số nổi bật -->
+                    <div class="flex items-stretch gap-3 sm:gap-4">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-5 py-3 text-center min-w-[115px]">
+                            <div id="res-count" class="text-3xl sm:text-4xl font-extrabold text-white">0</div>
+                            <div class="text-xs text-sky-100 font-medium mt-0.5">Tổng lượt tham gia</div>
                         </div>
-                        <div class="bg-navy-800/90 border border-navy-700 text-white rounded-xl px-5 py-4 min-w-[130px] text-center">
-                            <div id="res-unique" class="text-3xl sm:text-4xl font-extrabold leading-none text-pastel-200">0</div>
-                            <div class="text-xs font-semibold text-pastel-100 mt-1.5 uppercase tracking-wide">Số hoạt động</div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-5 py-3 text-center min-w-[115px]">
+                            <div id="res-rate" class="text-3xl sm:text-4xl font-extrabold text-sky-200">0%</div>
+                            <div class="text-xs text-sky-100 font-medium mt-0.5">Tỷ lệ / 28 HĐ</div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Thống kê trực quan cá nhân -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6">
-                <!-- Tỷ lệ tham gia -->
-                <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-navy-100 flex flex-col justify-between">
+            <!-- Thống kê trực quan cá nhân (Biểu đồ theo tháng) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
                     <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-navy-500 mb-1">Tỷ lệ tham gia</h3>
-                        <div class="text-3xl font-extrabold text-navy-900" id="res-rate">0%</div>
-                        <p class="text-xs text-navy-500 mt-1">Trên tổng số 28 hoạt động của lớp</p>
+                        <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">Biểu đồ lượt tham gia theo thời gian</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Số lượng hoạt động đã tham gia phân bố theo từng tháng (07/2026 – 12/2026)</p>
                     </div>
-                    <div class="mt-5">
-                        <div class="w-full bg-navy-100 rounded-full h-3 overflow-hidden">
-                            <div id="res-rate-bar" class="bg-navy-800 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                        <div class="flex justify-between text-[11px] font-semibold text-navy-500 mt-1.5">
-                            <span id="res-rate-fraction">0/28 hoạt động</span>
-                            <span>100%</span>
-                        </div>
-                    </div>
+                    <span class="text-xs font-semibold text-[#0f2942] bg-sky-100 px-3 py-1 rounded-full self-start sm:self-auto">
+                        Số hoạt động: <span id="res-unique-count">0</span> / 28
+                    </span>
                 </div>
-
-                <!-- Xếp hạng trong lớp -->
-                <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-navy-100 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-navy-500 mb-1">Vị trí số lượt tham gia</h3>
-                        <div class="flex items-baseline gap-1.5">
-                            <span class="text-3xl font-extrabold text-navy-900" id="res-rank">#--</span>
-                            <span class="text-sm font-semibold text-navy-500">/ 49 sinh viên</span>
-                        </div>
-                        <p class="text-xs text-navy-500 mt-2 leading-relaxed">
-                            Xếp hạng tính theo số lượt tham gia từ cao xuống thấp (đồng hạng sẽ có cùng thứ hạng).
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-navy-50 flex items-center justify-between text-xs">
-                        <span class="text-navy-500 font-medium">Trung bình lớp:</span>
-                        <span class="font-bold text-navy-800" id="res-class-avg">7.14 lượt/SV</span>
-                    </div>
-                </div>
-
-                <!-- Biểu đồ cột theo tháng -->
-                <div class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-navy-100">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-navy-500 mb-3">Phân bổ hoạt động theo tháng (2026)</h3>
-                    <div id="res-chart" class="h-32 flex items-end justify-between gap-2 pt-4">
-                        <!-- Render bằng JS -->
-                    </div>
+                <div id="res-chart" class="grid grid-cols-6 gap-2 sm:gap-4 items-end h-44 pt-6 pb-2 border-b border-slate-200">
+                    <!-- Được render động bằng JS -->
                 </div>
             </div>
 
             <!-- Bảng danh sách hoạt động -->
-            <div class="bg-white rounded-2xl card-shadow border border-navy-100 overflow-hidden">
-                <div class="p-5 sm:p-6 border-b border-navy-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <h3 class="text-lg font-bold text-navy-900">Danh sách hoạt động đã tham gia</h3>
-                        <p class="text-xs text-navy-500 mt-0.5">Sắp xếp theo ngày tổ chức tăng dần • Phân biệt rõ các mã có hậu tố (2)</p>
+                        <h3 class="text-base sm:text-lg font-bold text-[#0f2942]">Danh sách hoạt động đã tham gia</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Sắp xếp theo ngày tổ chức tăng dần</p>
                     </div>
+                    <!-- Bộ lọc theo mã hoạt động -->
                     <div class="w-full sm:w-64">
                         <input
                             type="text"
-                            id="filter-activity-input"
-                            oninput="renderFilteredStudentActivities()"
-                            placeholder="Lọc theo mã hoạt động (VD: BCTT)..."
-                            class="w-full px-3.5 py-2 text-sm bg-navy-50 border border-navy-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-700 text-navy-900 placeholder-navy-400"
-                        >
+                            id="filter-activity-code"
+                            oninput="filterStudentActivities()"
+                            placeholder="Lọc theo mã hoạt động..."
+                            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f2942] focus:border-[#0f2942]"
+                        />
                     </div>
                 </div>
-                <div class="overflow-x-auto table-scroll">
+
+                <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-navy-50/80 text-navy-700 text-xs uppercase tracking-wider border-b border-navy-100">
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-16 text-center">STT</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-36">Mã hoạt động</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-36">Ngày</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold">Tên hoạt động</th>
+                            <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-16 text-center">STT</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-32">Mã hoạt động</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-36">Ngày</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold">Tên hoạt động</th>
                             </tr>
                         </thead>
-                        <tbody id="res-activities-tbody" class="divide-y divide-navy-50 text-sm text-navy-800">
-                            <!-- Render bằng JS -->
+                        <tbody id="res-table-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Được render động bằng JS -->
                         </tbody>
                     </table>
                 </div>
-                <div id="res-no-match" class="hidden py-10 text-center text-sm text-navy-500">
-                    Không có hoạt động nào khớp với bộ lọc hiện tại.
+                <div id="res-table-empty" class="hidden p-8 text-center text-slate-500 text-sm">
+                    Không tìm thấy hoạt động nào khớp với bộ lọc.
                 </div>
             </div>
         </section>
 
-        <!-- VIEW 3: TRANG THỐNG KÊ CHUNG -->
+        <!-- 3. TRANG THỐNG KÊ CHUNG (KHÔNG CÓ XẾP HẠNG SINH VIÊN) -->
         <section id="view-stats" class="hidden fade-in">
-            <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Thống kê tổng quan</h2>
-                    <p class="text-sm text-navy-500 mt-1">Báo cáo đối chiếu dữ liệu điểm danh và hoạt động rèn luyện lớp TAB – K50</p>
-                </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                    </svg>
-                    TRẠNG THÁI DỮ LIỆU: <span id="integrity-status">KHỚP SỐ HỌC (350/350)</span>
-                </div>
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f2942] tracking-tight mb-2">
+                    THỐNG KÊ HOẠT ĐỘNG RÈN LUYỆN
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Tổng hợp số liệu điểm danh toàn lớp TAB – K50. Hệ thống chỉ phục vụ tra cứu thông tin và thống kê chung, không xếp hạng cá nhân.
+                </p>
             </div>
 
-            <!-- 4 KPI Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                <div class="bg-white rounded-2xl p-5 card-shadow border border-navy-100">
-                    <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Tổng số sinh viên</div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">49</div>
-                    <div class="text-xs text-navy-500 mt-1">Danh sách 49/49</div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 card-shadow border border-navy-100">
-                    <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Tổng số hoạt động</div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">28</div>
-                    <div class="text-xs text-navy-500 mt-1">Danh mục 28/28</div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 card-shadow border border-navy-100">
-                    <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Tổng lượt tham gia</div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">350</div>
-                    <div class="text-xs text-navy-500 mt-1">Đối chiếu 350/350</div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 card-shadow border border-navy-100">
-                    <div class="text-xs font-bold uppercase tracking-wider text-navy-400">Bình quân / Sinh viên</div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">7.14</div>
-                    <div class="text-xs text-navy-500 mt-1">Lượt tham gia trung bình</div>
-                </div>
-            </div>
-
-            <!-- Tabs cho Bảng xếp hạng SV & Danh mục Hoạt động -->
-            <div class="bg-white rounded-2xl card-shadow border border-navy-100 overflow-hidden mb-8">
-                <div class="border-b border-navy-100 px-5 sm:px-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex space-x-2">
-                        <button id="tab-students" onclick="switchStatsTab('students')" class="px-4 py-2.5 text-sm font-bold border-b-2 border-navy-900 text-navy-900 transition-colors">
-                            Bảng xếp hạng sinh viên (49)
-                        </button>
-                        <button id="tab-activities" onclick="switchStatsTab('activities')" class="px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-navy-500 hover:text-navy-800 transition-colors">
-                            Số lượng theo hoạt động (28)
-                        </button>
+            <!-- Tổng quan 3 chỉ số -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-8">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-medium text-slate-500">Tổng số sinh viên</div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-[#0f2942] mt-1">49</div>
                     </div>
-                    <div class="pb-3 sm:pb-2 w-full sm:w-72">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-[#0f2942] flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-medium text-slate-500">Tổng số hoạt động</div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-[#0f2942] mt-1">28</div>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-[#0f2942] flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-medium text-slate-500">Tổng lượt tham gia</div>
+                        <div class="text-3xl sm:text-4xl font-extrabold text-[#0f2942] mt-1">350</div>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-[#0f2942] flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh mục 28 hoạt động & Số lượng SV tham gia -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+                <div class="p-5 sm:p-6 border-b border-slate-200">
+                    <h3 class="text-lg font-bold text-[#0f2942]">Thống kê số lượt tham gia từng hoạt động (28 hoạt động)</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Phân biệt rõ các mã hoạt động có hậu tố (2) như HTSV / HTSV (2) và CTVS / CTVS (2)</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-14 text-center">STT</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-28">Mã</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-32">Ngày</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold">Tên hoạt động</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-44 text-right">Số SV tham gia</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stats-activities-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Được render động bằng JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Danh sách 49 sinh viên (giữ nguyên thứ tự gốc, KHÔNG xếp hạng) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#0f2942]">Danh sách sinh viên lớp TAB – K50 (49 sinh viên)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Sắp xếp theo thứ tự danh sách lớp gốc</p>
+                    </div>
+                    <div class="w-full sm:w-72">
                         <input
                             type="text"
-                            id="stats-search-input"
-                            oninput="renderStatsTables()"
-                            placeholder="Tìm kiếm theo tên hoặc MSSV..."
-                            class="w-full px-3.5 py-2 text-sm bg-navy-50 border border-navy-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-700 text-navy-900 placeholder-navy-400"
-                        >
+                            id="stats-student-search"
+                            oninput="filterStatsStudents()"
+                            placeholder="Tìm theo họ tên hoặc MSSV..."
+                            class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f2942] focus:border-[#0f2942]"
+                        />
                     </div>
                 </div>
-
-                <!-- Bảng 1: Xếp hạng sinh viên -->
-                <div id="stats-panel-students" class="overflow-x-auto table-scroll">
+                <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-navy-50/80 text-navy-700 text-xs uppercase tracking-wider border-b border-navy-100">
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-20 text-center">Hạng</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-32">MSSV</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold">Họ và tên</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-28 text-center">Số lượt</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-44">Tỷ lệ (28 HĐ)</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-28 text-center">Chi tiết</th>
+                            <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-14 text-center">STT</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-32">MSSV</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold">Họ và tên</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-32 text-center">Số lượt</th>
+                                <th class="py-3.5 px-4 sm:px-6 font-semibold w-28 text-center">Chi tiết</th>
                             </tr>
                         </thead>
-                        <tbody id="stats-students-tbody" class="divide-y divide-navy-50 text-sm text-navy-800">
-                            <!-- Render bằng JS -->
+                        <tbody id="stats-students-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Được render động bằng JS -->
                         </tbody>
                     </table>
                 </div>
-
-                <!-- Bảng 2: Số lượng sinh viên tham gia từng hoạt động -->
-                <div id="stats-panel-activities" class="hidden overflow-x-auto table-scroll">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-navy-50/80 text-navy-700 text-xs uppercase tracking-wider border-b border-navy-100">
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-16 text-center">STT</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-32">Mã</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-36">Ngày</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold">Tên hoạt động</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-32 text-center">Số SV</th>
-                                <th class="py-3.5 px-4 sm:px-6 font-bold w-44">Tỷ lệ lớp (49 SV)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="stats-activities-tbody" class="divide-y divide-navy-50 text-sm text-navy-800">
-                            <!-- Render bằng JS -->
-                        </tbody>
-                    </table>
+                <div id="stats-students-empty" class="hidden p-8 text-center text-slate-500 text-sm">
+                    Không tìm thấy sinh viên phù hợp.
                 </div>
             </div>
         </section>
@@ -437,22 +374,17 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-white border-t border-navy-100 py-6 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-navy-500">
-            <div class="font-semibold text-navy-800">
-                Cần Thơ College – Khoa Ngoại ngữ
-            </div>
-            <div>
-                Hệ thống tra cứu điểm danh & hoạt động rèn luyện • Lớp TAB – K50
-            </div>
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+            <div class="font-semibold text-[#0f2942]">Cần Thơ College – Khoa Ngoại ngữ</div>
+            <div>Hệ thống tra cứu hoạt động rèn luyện Lớp TAB – K50</div>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT: DỮ LIỆU & LOGIC -->
     <script>
         /**
-         * DANH MỤC ĐẦY ĐỦ 28 HOẠT ĐỘNG (Tổng lượt = 350)
-         * Không gộp mã có hậu tố (2): HTSV != HTSV (2), CTVS != CTVS (2)
+         * DỮ LIỆU GỐC: 28 HOẠT ĐỘNG
+         * Đảm bảo giữ nguyên mã, phân biệt rõ HTSV / HTSV (2) và CTVS / CTVS (2)
          */
         const ACTIVITIES = [
             { stt: 1, code: "TBLS", date: "27/07/2026", sortDate: "2026-07-27", name: "Uống nước nhớ nguồn – Đền ơn đáp nghĩa", count: 2 },
@@ -486,385 +418,362 @@
         ];
 
         /**
-         * DANH SÁCH ĐẦY ĐỦ 49 SINH VIÊN (Tổng lượt = 350)
-         * Nguyễn Trần Khánh Như (25C05077) có đủ 14 hoạt động bao gồm BCTT
+         * DỮ LIỆU GỐC: 49 SINH VIÊN (giữ nguyên thứ tự gốc, không xếp hạng)
+         * Nguyễn Trần Khánh Như (25C05077) có đủ 14 hoạt động, bao gồm BCTT.
          */
         const STUDENTS = [
-            { stt: 1, name: "Nguyễn Ngọc Anh", mssv: "25C05056", count: 4, codes: ["QGLĐ", "VNCĐ", "VNCT", "CTTN"] },
-            { stt: 2, name: "Phan Ngọc Minh Châu", mssv: "25C05058", count: 9, codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "QGLĐ", "WMF", "TLTH", "CTTN2", "BCTT"] },
-            { stt: 3, name: "Nguyễn Anh Cường", mssv: "25C05059", count: 4, codes: ["NQĐH", "ĐHTD", "QGLĐ", "WMF"] },
-            { stt: 4, name: "Hồ Ngọc Dung", mssv: "25C05060", count: 5, codes: ["NQĐH", "TĐMTS", "ĐHTD", "QGLĐ", "CTTN2"] },
-            { stt: 5, name: "Nguyễn Thanh Duy", mssv: "25C05061", count: 5, codes: ["NQĐH", "QGLĐ", "HTTN", "YTKN", "BCTT"] },
-            { stt: 6, name: "Lê Huỳnh Bảo Hân", mssv: "25C05062", count: 7, codes: ["NQĐH", "TĐMTS", "QGLĐ", "WMF", "VNCĐ", "BCTT", "CVVN"] },
-            { stt: 7, name: "Dương Nhật Hào", mssv: "25C05063", count: 12, codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "TNVCV", "QGLĐ", "WMF", "VNCĐ", "VNCT", "CTTN2", "BCTT"] },
-            { stt: 8, name: "Trần Huy Hiệu", mssv: "25C05064", count: 5, codes: ["NQĐH", "QGLĐ", "WMF", "VNCĐ", "CTTN"] },
-            { stt: 9, name: "Nguyễn Thị Huỳnh Hương", mssv: "25C05065", count: 4, codes: ["NQĐH", "ĐHTD", "QGLĐ", "VNCĐ"] },
-            { stt: 10, name: "Nguyễn Võ Quốc Khánh", mssv: "25C05066", count: 9, codes: ["CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "VNCĐ", "VPC", "SKSS", "PCBLG"] },
-            { stt: 11, name: "Nguyễn Việt Khoa", mssv: "25C05067", count: 7, codes: ["NQĐH", "ĐHTD", "LKG", "TNVKK", "TNVCV", "QGLĐ", "WMF"] },
-            { stt: 12, name: "Cao Trần Thiên Kim", mssv: "25C05068", count: 3, codes: ["NQĐH", "QGLĐ", "CTTN2"] },
-            { stt: 13, name: "Hồ Thị Thanh Ngân", mssv: "25C05072", count: 6, codes: ["NQĐH", "ĐHTD", "QGLĐ", "WMF", "VNCĐ", "BCTT"] },
-            { stt: 14, name: "Phạm Thị Minh Ngọc", mssv: "25C05074", count: 5, codes: ["NQĐH", "ĐHTD", "QGLĐ", "WMF", "CTTN2"] },
-            { stt: 15, name: "Thị Bích Nhân", mssv: "25C05075", count: 4, codes: ["TĐMTS", "ĐHTD", "QGLĐ", "CTTN"] },
-            { stt: 16, name: "Nguyễn Ngọc Nhi", mssv: "25C05076", count: 12, codes: ["NQĐH", "ĐHTD", "TNVCV", "QGLĐ", "WMF", "VNCĐ", "HTSV (2)", "CTTN2", "VPC", "SKSS", "PCBLG", "CTVS (2)"] },
-            { stt: 17, name: "Nguyễn Trần Khánh Như", mssv: "25C05077", count: 14, codes: ["TBLS", "NQĐH", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV (2)", "CTTN2", "VPC", "SKSS", "PCBLG", "BCTT"] },
-            { stt: 18, name: "Nguyễn Thị Cẫm Nhung", mssv: "25C05078", count: 16, codes: ["NQĐH", "CTVS", "ĐHTD", "LKG", "TNVKK", "TNVK50", "TNVK51", "TNVCV", "QGLĐ", "WMF", "TLTH", "VNCĐ", "YTKN", "VNCT", "CTTN", "BCTT"] },
-            { stt: 19, name: "Võ Thị Kiều Oanh", mssv: "25C05079", count: 9, codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "TNVCV", "QGLĐ", "WMF", "VNCĐ", "BCTT"] },
-            { stt: 20, name: "Phạm Hoàng Phi", mssv: "25C05080", count: 3, codes: ["QGLĐ", "CVKN", "CTTN"] },
-            { stt: 21, name: "Trần Hoàng Phúc", mssv: "25C05083", count: 3, codes: ["NQĐH", "QGLĐ", "CTTN"] },
-            { stt: 22, name: "Nguyễn Hoàng Quí", mssv: "25C05084", count: 16, codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV (2)", "CVVN", "CTTN2", "BCTT", "VPC", "SKSS", "PCBLG"] },
-            { stt: 23, name: "Nguyễn Ngọc Như Quỳnh", mssv: "25C05086", count: 7, codes: ["NQĐH", "TNVKK", "TNVK51", "QGLĐ", "WMF", "YTKN", "CTTN"] },
-            { stt: 24, name: "Nguyễn Võ Như Quỳnh", mssv: "25C05087", count: 3, codes: ["NQĐH", "QGLĐ", "CTTN2"] },
-            { stt: 25, name: "Nguyễn Chí Sáng", mssv: "25C05088", count: 19, codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV", "HTSV (2)", "VNCT", "CVVN", "CTTN2", "BCTT", "CTVS (2)", "VPC", "SKSS", "PCBLG"] },
-            { stt: 26, name: "Hồ Thị Minh Tâm", mssv: "25C05089", count: 5, codes: ["NQĐH", "QGLĐ", "VNCĐ", "VNCT", "CTTN"] },
-            { stt: 27, name: "Hà Thiên Thảo", mssv: "25C05090", count: 9, codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "VNCĐ", "CTTN2"] },
-            { stt: 28, name: "Nguyễn Phạm Chí Thiện", mssv: "25C05091", count: 7, codes: ["NQĐH", "CTVS", "TĐMTS", "QGLĐ", "VNCĐ", "CTTN", "CVVN"] },
-            { stt: 29, name: "Nguyễn Chí Thịnh", mssv: "25C05092", count: 4, codes: ["NQĐH", "QGLĐ", "CTTN", "BCTT"] },
-            { stt: 30, name: "Trương Thuận", mssv: "25C05094", count: 5, codes: ["NQĐH", "QGLĐ", "WMF", "CTTN", "BCTT"] },
-            { stt: 31, name: "Lê Dương Cẩm Tiên", mssv: "25C05095", count: 3, codes: ["QGLĐ", "HTTN", "CTTN"] },
-            { stt: 32, name: "Lê Huỳnh Trâm", mssv: "25C05096", count: 7, codes: ["NQĐH", "CTVS", "TĐMTS", "LKG", "QGLĐ", "WMF", "CVKN"] },
-            { stt: 33, name: "Ngô Quế Trân", mssv: "25C05097", count: 5, codes: ["NQĐH", "ĐHTD", "QGLĐ", "CTTN2", "BCTT"] },
-            { stt: 34, name: "Nguyễn Ngọc Bảo Trân", mssv: "25C05098", count: 14, codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV (2)", "CTTN2", "VPC", "SKSS", "PCBLG"] },
-            { stt: 35, name: "Phạm Thị Bảo Trân", mssv: "25C05099", count: 8, codes: ["NQĐH", "CTVS", "ĐHTD", "QGLĐ", "WMF", "CVVN", "CTTN2", "BCTT"] },
-            { stt: 36, name: "Trần Hồng Trúc", mssv: "25C05100", count: 10, codes: ["NQĐH", "CTVS", "ĐHTD", "LKG", "QGLĐ", "WMF", "VNCĐ", "HTSV (2)", "CTTN2", "BCTT"] },
-            { stt: 37, name: "Bùi Bích Vi", mssv: "25C05102", count: 6, codes: ["NQĐH", "TĐMTS", "ĐHTD", "QGLĐ", "CTTN2", "BCTT"] },
-            { stt: 38, name: "Huỳnh Yến Vy", mssv: "25C05103", count: 6, codes: ["NQĐH", "CTVS", "QGLĐ", "WMF", "VNCĐ", "BCTT"] },
-            { stt: 39, name: "Trần Gia Vỹ", mssv: "25C05105", count: 16, codes: ["TBLS", "NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV (2)", "CTTN2", "BCTT", "VPC", "SKSS", "PCBLG"] },
-            { stt: 40, name: "Phan Trần Thiên Ý", mssv: "25C05106", count: 5, codes: ["NQĐH", "QGLĐ", "CTTN", "CVVN", "BCTT"] },
-            { stt: 41, name: "Lưu Hải Yến", mssv: "25C05107", count: 9, codes: ["NQĐH", "CTVS", "TĐMTS", "LKG", "QGLĐ", "WMF", "CVKN", "CTTN2", "BCTT"] },
-            { stt: 42, name: "Phạm Tấn Đăng Khoa", mssv: "25C05111", count: 3, codes: ["LKG", "QGLĐ", "HTSV (2)"] },
-            { stt: 43, name: "Huỳnh Thị Minh Mẫn", mssv: "25C05112", count: 5, codes: ["NQĐH", "CTVS", "QGLĐ", "WMF", "CTTN2"] },
-            { stt: 44, name: "Lê Nguyễn Thuận Phát", mssv: "25C05114", count: 2, codes: ["CTVS", "QGLĐ"] },
-            { stt: 45, name: "Nguyễn Ngọc Tường Vy", mssv: "25C05121", count: 11, codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "TNVKK", "QGLĐ", "WMF", "HTSV (2)", "YTKN", "CTTN", "BCTT"] },
-            { stt: 46, name: "Trần Ngọc Như Ý", mssv: "25C05123", count: 4, codes: ["QGLĐ", "WMF", "YTKN", "BCTT"] },
-            { stt: 47, name: "Đỗ Thị Hải Yến", mssv: "25C05124", count: 5, codes: ["ĐHTD", "QGLĐ", "WMF", "VNCĐ", "CTTN2"] },
-            { stt: 48, name: "Nguyễn Trọng Phúc", mssv: "25C05132", count: 5, codes: ["NQĐH", "ĐHTD", "LKG", "QGLĐ", "WMF"] },
-            { stt: 49, name: "Nguyễn Thị Thu An", mssv: "25C05140", count: 5, codes: ["NQĐH", "TĐMTS", "ĐHTD", "QGLĐ", "CTTN2"] }
+            { stt: 1, name: "Nguyễn Ngọc Anh", mssv: "25C05056", codes: ["QGLĐ", "VNCĐ", "VNCT", "CTTN"] },
+            { stt: 2, name: "Phan Ngọc Minh Châu", mssv: "25C05058", codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "QGLĐ", "WMF", "TLTH", "CTTN2", "BCTT"] },
+            { stt: 3, name: "Nguyễn Anh Cường", mssv: "25C05059", codes: ["NQĐH", "ĐHTD", "QGLĐ", "WMF"] },
+            { stt: 4, name: "Hồ Ngọc Dung", mssv: "25C05060", codes: ["NQĐH", "TĐMTS", "ĐHTD", "QGLĐ", "CTTN2"] },
+            { stt: 5, name: "Nguyễn Thanh Duy", mssv: "25C05061", codes: ["NQĐH", "QGLĐ", "HTTN", "YTKN", "BCTT"] },
+            { stt: 6, name: "Lê Huỳnh Bảo Hân", mssv: "25C05062", codes: ["NQĐH", "TĐMTS", "QGLĐ", "WMF", "VNCĐ", "BCTT", "CVVN"] },
+            { stt: 7, name: "Dương Nhật Hào", mssv: "25C05063", codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "TNVCV", "QGLĐ", "WMF", "VNCĐ", "VNCT", "CTTN2", "BCTT"] },
+            { stt: 8, name: "Trần Huy Hiệu", mssv: "25C05064", codes: ["NQĐH", "QGLĐ", "WMF", "VNCĐ", "CTTN"] },
+            { stt: 9, name: "Nguyễn Thị Huỳnh Hương", mssv: "25C05065", codes: ["NQĐH", "ĐHTD", "QGLĐ", "VNCĐ"] },
+            { stt: 10, name: "Nguyễn Võ Quốc Khánh", mssv: "25C05066", codes: ["CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "VNCĐ", "VPC", "SKSS", "PCBLG"] },
+            { stt: 11, name: "Nguyễn Việt Khoa", mssv: "25C05067", codes: ["NQĐH", "ĐHTD", "LKG", "TNVKK", "TNVCV", "QGLĐ", "WMF"] },
+            { stt: 12, name: "Cao Trần Thiên Kim", mssv: "25C05068", codes: ["NQĐH", "QGLĐ", "CTTN2"] },
+            { stt: 13, name: "Hồ Thị Thanh Ngân", mssv: "25C05072", codes: ["NQĐH", "ĐHTD", "QGLĐ", "WMF", "VNCĐ", "BCTT"] },
+            { stt: 14, name: "Phạm Thị Minh Ngọc", mssv: "25C05074", codes: ["NQĐH", "ĐHTD", "QGLĐ", "WMF", "CTTN2"] },
+            { stt: 15, name: "Thị Bích Nhân", mssv: "25C05075", codes: ["TĐMTS", "ĐHTD", "QGLĐ", "CTTN"] },
+            { stt: 16, name: "Nguyễn Ngọc Nhi", mssv: "25C05076", codes: ["NQĐH", "ĐHTD", "TNVCV", "QGLĐ", "WMF", "VNCĐ", "HTSV (2)", "CTTN2", "VPC", "SKSS", "PCBLG", "CTVS (2)"] },
+            { stt: 17, name: "Nguyễn Trần Khánh Như", mssv: "25C05077", codes: ["TBLS", "NQĐH", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV (2)", "CTTN2", "VPC", "SKSS", "PCBLG", "BCTT"] },
+            { stt: 18, name: "Nguyễn Thị Cẫm Nhung", mssv: "25C05078", codes: ["NQĐH", "CTVS", "ĐHTD", "LKG", "TNVKK", "TNVK50", "TNVK51", "TNVCV", "QGLĐ", "WMF", "TLTH", "VNCĐ", "YTKN", "VNCT", "CTTN", "BCTT"] },
+            { stt: 19, name: "Võ Thị Kiều Oanh", mssv: "25C05079", codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "TNVCV", "QGLĐ", "WMF", "VNCĐ", "BCTT"] },
+            { stt: 20, name: "Phạm Hoàng Phi", mssv: "25C05080", codes: ["QGLĐ", "CVKN", "CTTN"] },
+            { stt: 21, name: "Trần Hoàng Phúc", mssv: "25C05083", codes: ["NQĐH", "QGLĐ", "CTTN"] },
+            { stt: 22, name: "Nguyễn Hoàng Quí", mssv: "25C05084", codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV (2)", "CVVN", "CTTN2", "BCTT", "VPC", "SKSS", "PCBLG"] },
+            { stt: 23, name: "Nguyễn Ngọc Như Quỳnh", mssv: "25C05086", codes: ["NQĐH", "TNVKK", "TNVK51", "QGLĐ", "WMF", "YTKN", "CTTN"] },
+            { stt: 24, name: "Nguyễn Võ Như Quỳnh", mssv: "25C05087", codes: ["NQĐH", "QGLĐ", "CTTN2"] },
+            { stt: 25, name: "Nguyễn Chí Sáng", mssv: "25C05088", codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV", "HTSV (2)", "VNCT", "CVVN", "CTTN2", "BCTT", "CTVS (2)", "VPC", "SKSS", "PCBLG"] },
+            { stt: 26, name: "Hồ Thị Minh Tâm", mssv: "25C05089", codes: ["NQĐH", "QGLĐ", "VNCĐ", "VNCT", "CTTN"] },
+            { stt: 27, name: "Hà Thiên Thảo", mssv: "25C05090", codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "VNCĐ", "CTTN2"] },
+            { stt: 28, name: "Nguyễn Phạm Chí Thiện", mssv: "25C05091", codes: ["NQĐH", "CTVS", "TĐMTS", "QGLĐ", "VNCĐ", "CTTN", "CVVN"] },
+            { stt: 29, name: "Nguyễn Chí Thịnh", mssv: "25C05092", codes: ["NQĐH", "QGLĐ", "CTTN", "BCTT"] },
+            { stt: 30, name: "Trương Thuận", mssv: "25C05094", codes: ["NQĐH", "QGLĐ", "WMF", "CTTN", "BCTT"] },
+            { stt: 31, name: "Lê Dương Cẩm Tiên", mssv: "25C05095", codes: ["QGLĐ", "HTTN", "CTTN"] },
+            { stt: 32, name: "Lê Huỳnh Trâm", mssv: "25C05096", codes: ["NQĐH", "CTVS", "TĐMTS", "LKG", "QGLĐ", "WMF", "CVKN"] },
+            { stt: 33, name: "Ngô Quế Trân", mssv: "25C05097", codes: ["NQĐH", "ĐHTD", "QGLĐ", "CTTN2", "BCTT"] },
+            { stt: 34, name: "Nguyễn Ngọc Bảo Trân", mssv: "25C05098", codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV (2)", "CTTN2", "VPC", "SKSS", "PCBLG"] },
+            { stt: 35, name: "Phạm Thị Bảo Trân", mssv: "25C05099", codes: ["NQĐH", "CTVS", "ĐHTD", "QGLĐ", "WMF", "CVVN", "CTTN2", "BCTT"] },
+            { stt: 36, name: "Trần Hồng Trúc", mssv: "25C05100", codes: ["NQĐH", "CTVS", "ĐHTD", "LKG", "QGLĐ", "WMF", "VNCĐ", "HTSV (2)", "CTTN2", "BCTT"] },
+            { stt: 37, name: "Bùi Bích Vi", mssv: "25C05102", codes: ["NQĐH", "TĐMTS", "ĐHTD", "QGLĐ", "CTTN2", "BCTT"] },
+            { stt: 38, name: "Huỳnh Yến Vy", mssv: "25C05103", codes: ["NQĐH", "CTVS", "QGLĐ", "WMF", "VNCĐ", "BCTT"] },
+            { stt: 39, name: "Trần Gia Vỹ", mssv: "25C05105", codes: ["TBLS", "NQĐH", "CTVS", "TĐMTS", "ĐHTD", "LKG", "QGLĐ", "WMF", "TLTH", "VNCĐ", "HTSV (2)", "CTTN2", "BCTT", "VPC", "SKSS", "PCBLG"] },
+            { stt: 40, name: "Phan Trần Thiên Ý", mssv: "25C05106", codes: ["NQĐH", "QGLĐ", "CTTN", "CVVN", "BCTT"] },
+            { stt: 41, name: "Lưu Hải Yến", mssv: "25C05107", codes: ["NQĐH", "CTVS", "TĐMTS", "LKG", "QGLĐ", "WMF", "CVKN", "CTTN2", "BCTT"] },
+            { stt: 42, name: "Phạm Tấn Đăng Khoa", mssv: "25C05111", codes: ["LKG", "QGLĐ", "HTSV (2)"] },
+            { stt: 43, name: "Huỳnh Thị Minh Mẫn", mssv: "25C05112", codes: ["NQĐH", "CTVS", "QGLĐ", "WMF", "CTTN2"] },
+            { stt: 44, name: "Lê Nguyễn Thuận Phát", mssv: "25C05114", codes: ["CTVS", "QGLĐ"] },
+            { stt: 45, name: "Nguyễn Ngọc Tường Vy", mssv: "25C05121", codes: ["NQĐH", "CTVS", "TĐMTS", "ĐHTD", "TNVKK", "QGLĐ", "WMF", "HTSV (2)", "YTKN", "CTTN", "BCTT"] },
+            { stt: 46, name: "Trần Ngọc Như Ý", mssv: "25C05123", codes: ["QGLĐ", "WMF", "YTKN", "BCTT"] },
+            { stt: 47, name: "Đỗ Thị Hải Yến", mssv: "25C05124", codes: ["ĐHTD", "QGLĐ", "WMF", "VNCĐ", "CTTN2"] },
+            { stt: 48, name: "Nguyễn Trọng Phúc", mssv: "25C05132", codes: ["NQĐH", "ĐHTD", "LKG", "QGLĐ", "WMF"] },
+            { stt: 49, name: "Nguyễn Thị Thu An", mssv: "25C05140", codes: ["NQĐH", "TĐMTS", "ĐHTD", "QGLĐ", "CTTN2"] }
         ];
 
-        // Tạo map tra cứu nhanh theo mã hoạt động
-        const activityMap = new Map();
-        ACTIVITIES.forEach(act => activityMap.set(act.code, act));
+        // Tạo Map tra cứu nhanh hoạt động theo mã (phân biệt chính xác từng mã)
+        const ACTIVITY_MAP = new Map();
+        ACTIVITIES.forEach(act => ACTIVITY_MAP.set(act.code, act));
 
-        // Tính xếp hạng sinh viên (Competition ranking: đồng hạng cùng thứ hạng)
-        const sortedStudentsForRank = [...STUDENTS].sort((a, b) => b.count - a.count || a.mssv.localeCompare(b.mssv));
-        const rankMap = new Map();
-        let currentRank = 1;
-        sortedStudentsForRank.forEach((student, index) => {
-            if (index > 0 && student.count < sortedStudentsForRank[index - 1].count) {
-                currentRank = index + 1;
-            }
-            rankMap.set(student.mssv, currentRank);
-        });
-
-        // Trạng thái hiện tại
-        let currentStudent = null;
-        let currentStatsTab = 'students';
+        // Biến lưu trữ danh sách hoạt động của sinh viên đang xem
+        let currentStudentActivities = [];
 
         /**
-         * Hàm tự động kiểm tra tính toàn vẹn dữ liệu trước khi hiển thị
-         */
-        function validateData() {
-            const totalStudents = STUDENTS.length;
-            const totalActivities = ACTIVITIES.length;
-            const sumStudentCounts = STUDENTS.reduce((acc, s) => acc + s.codes.length, 0);
-            const sumActivityCounts = ACTIVITIES.reduce((acc, a) => acc + a.count, 0);
-            const diff = Math.abs(sumStudentCounts - sumActivityCounts);
-
-            document.getElementById('home-stat-students').textContent = totalStudents;
-            document.getElementById('home-stat-activities').textContent = totalActivities;
-            document.getElementById('home-stat-participations').textContent = sumStudentCounts;
-            document.getElementById('home-stat-diff').textContent = diff;
-
-            const statusEl = document.getElementById('integrity-status');
-            if (totalStudents === 49 && totalActivities === 28 && sumStudentCounts === 350 && sumActivityCounts === 350) {
-                statusEl.textContent = "KHỚP SỐ HỌC (350/350)";
-            } else {
-                statusEl.textContent = `CẢNH BÁO LỆCH: SV=${sumStudentCounts}, HĐ=${sumActivityCounts}`;
-            }
-
-            const avg = (sumStudentCounts / totalStudents).toFixed(2);
-            document.getElementById('res-class-avg').textContent = `${avg} lượt/SV`;
-        }
-
-        /**
-         * Điều hướng giữa các trang (home, result, stats)
+         * Điều hướng giữa các trang: 'home', 'result', 'stats'
          */
         function navigateTo(view) {
-            const views = ['home', 'result', 'stats'];
-            views.forEach(v => {
-                document.getElementById(`view-${v}`).classList.add('hidden');
-            });
-            document.getElementById(`view-${view}`).classList.remove('hidden');
-
-            // Cập nhật trạng thái nút nav
+            const viewHome = document.getElementById('view-home');
+            const viewResult = document.getElementById('view-result');
+            const viewStats = document.getElementById('view-stats');
             const navHome = document.getElementById('nav-home');
             const navStats = document.getElementById('nav-stats');
-            if (view === 'stats') {
-                navStats.className = "px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-navy-800 text-white border border-navy-700";
-                navHome.className = "px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-pastel-100 hover:bg-navy-800 hover:text-white border border-transparent";
-                renderStatsTables();
-            } else {
-                navHome.className = "px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-navy-800 text-white border border-navy-700";
-                navStats.className = "px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-pastel-100 hover:bg-navy-800 hover:text-white border border-transparent";
+
+            viewHome.classList.add('hidden');
+            viewResult.classList.add('hidden');
+            viewStats.classList.add('hidden');
+
+            // Reset style nút nav
+            navHome.className = "px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition text-sky-100 hover:bg-white/10 hover:text-white";
+            navStats.className = "px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition text-sky-100 hover:bg-white/10 hover:text-white";
+
+            if (view === 'home') {
+                viewHome.classList.remove('hidden');
+                navHome.className = "px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition bg-white/15 text-white";
+                document.getElementById('search-error').classList.add('hidden');
+                document.getElementById('mssv-input').focus();
+            } else if (view === 'result') {
+                viewResult.classList.remove('hidden');
+                navHome.className = "px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition bg-white/15 text-white";
+            } else if (view === 'stats') {
+                viewStats.classList.remove('hidden');
+                navStats.className = "px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold transition bg-white/15 text-white";
+                renderStatsView();
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         /**
-         * Xử lý tra cứu chính xác theo MSSV (bỏ khoảng trắng thừa đầu/cuối)
+         * Tìm kiếm nhanh từ gợi ý
          */
-        function handleSearch() {
-            const inputEl = document.getElementById('mssv-input');
-            const errorEl = document.getElementById('search-error');
-            const rawValue = inputEl.value.trim().toUpperCase();
-
-            if (!rawValue) {
-                errorEl.classList.remove('hidden');
-                inputEl.focus();
-                return;
-            }
-
-            const student = STUDENTS.find(s => s.mssv.toUpperCase() === rawValue);
-            if (!student) {
-                errorEl.classList.remove('hidden');
-                return;
-            }
-
-            errorEl.classList.add('hidden');
-            displayStudentProfile(student);
-        }
-
-        /**
-         * Tra cứu nhanh từ nút gợi ý hoặc từ bảng thống kê
-         */
-        function quickLookup(mssv) {
+        function quickSearch(mssv) {
             document.getElementById('mssv-input').value = mssv;
             handleSearch();
         }
 
         /**
-         * Hiển thị hồ sơ cá nhân của sinh viên
+         * Xử lý tra cứu MSSV chính xác (không phân biệt khoảng trắng đầu/cuối)
+         */
+        function handleSearch() {
+            const rawInput = document.getElementById('mssv-input').value;
+            const cleanedMSSV = rawInput.trim().toUpperCase();
+            const errorBox = document.getElementById('search-error');
+
+            if (!cleanedMSSV) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const student = STUDENTS.find(s => s.mssv.toUpperCase() === cleanedMSSV);
+
+            if (!student) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+            displayStudentProfile(student);
+        }
+
+        /**
+         * Hiển thị hồ sơ cá nhân sinh viên
          */
         function displayStudentProfile(student) {
-            currentStudent = student;
-
-            // Loại bỏ trùng lặp nếu có (mỗi mã chỉ hiện 1 lần) và lấy thông tin đầy đủ
+            // Lấy thông tin chi tiết các hoạt động (loại bỏ trùng nếu có và sắp xếp tăng dần theo ngày)
             const uniqueCodes = [...new Set(student.codes)];
-            const studentActivities = uniqueCodes
-                .map(code => activityMap.get(code))
+            currentStudentActivities = uniqueCodes
+                .map(code => ACTIVITY_MAP.get(code))
                 .filter(Boolean)
                 .sort((a, b) => a.sortDate.localeCompare(b.sortDate));
 
-            // Cập nhật thông tin cơ bản
+            const totalCount = currentStudentActivities.length;
+            const rate = Math.round((totalCount / ACTIVITIES.length) * 100);
+
             document.getElementById('res-name').textContent = student.name;
             document.getElementById('res-mssv').textContent = student.mssv;
-            document.getElementById('res-total').textContent = student.count;
-            document.getElementById('res-unique').textContent = studentActivities.length;
-
-            // Tỷ lệ tham gia
-            const rate = Math.round((studentActivities.length / ACTIVITIES.length) * 100);
+            document.getElementById('res-count').textContent = totalCount;
+            document.getElementById('res-unique-count').textContent = totalCount;
             document.getElementById('res-rate').textContent = `${rate}%`;
-            document.getElementById('res-rate-bar').style.width = `${rate}%`;
-            document.getElementById('res-rate-fraction').textContent = `${studentActivities.length}/${ACTIVITIES.length} hoạt động`;
 
-            // Xếp hạng
-            const rank = rankMap.get(student.mssv);
-            document.getElementById('res-rank').textContent = `#${rank}`;
+            // Xóa bộ lọc cũ
+            document.getElementById('filter-activity-code').value = '';
 
-            // Biểu đồ cột theo tháng (Tháng 7 đến Tháng 12)
-            renderMonthlyChart(studentActivities);
+            // Vẽ biểu đồ theo tháng (T7 -> T12)
+            renderStudentChart(currentStudentActivities);
 
-            // Reset bộ lọc hoạt động & render bảng
-            document.getElementById('filter-activity-input').value = '';
-            renderFilteredStudentActivities();
+            // Render bảng hoạt động
+            renderStudentTable(currentStudentActivities);
 
+            // Chuyển sang màn hình kết quả
             navigateTo('result');
         }
 
         /**
-         * Vẽ biểu đồ cột đơn giản, sắc nét theo tháng (07 -> 12/2026)
+         * Vẽ biểu đồ cột phân bố lượt tham gia theo tháng (07/2026 - 12/2026)
          */
-        function renderMonthlyChart(studentActivities) {
+        function renderStudentChart(activities) {
             const months = [
-                { key: '07', label: 'T7', count: 0 },
-                { key: '08', label: 'T8', count: 0 },
-                { key: '09', label: 'T9', count: 0 },
-                { key: '10', label: 'T10', count: 0 },
-                { key: '11', label: 'T11', count: 0 },
-                { key: '12', label: 'T12', count: 0 }
+                { key: '2026-07', label: 'T7/26', count: 0 },
+                { key: '2026-08', label: 'T8/26', count: 0 },
+                { key: '2026-09', label: 'T9/26', count: 0 },
+                { key: '2026-10', label: 'T10/26', count: 0 },
+                { key: '2026-11', label: 'T11/26', count: 0 },
+                { key: '2026-12', label: 'T12/26', count: 0 }
             ];
 
-            studentActivities.forEach(act => {
-                const monthKey = act.sortDate.split('-')[1];
+            activities.forEach(act => {
+                const monthKey = act.sortDate.substring(0, 7);
                 const found = months.find(m => m.key === monthKey);
-                if (found) found.count++;
+                if (found) found.count += 1;
             });
 
-            const maxCount = Math.max(...months.map(m => m.count), 1);
-            const chartContainer = document.getElementById('res-chart');
-            chartContainer.innerHTML = months.map(m => {
-                const heightPct = m.count > 0 ? Math.max((m.count / maxCount) * 100, 12) : 4;
-                const barColor = m.count > 0 ? 'bg-navy-800 hover:bg-navy-700' : 'bg-navy-100';
+            const maxVal = Math.max(...months.map(m => m.count), 1);
+            const chartEl = document.getElementById('res-chart');
+
+            chartEl.innerHTML = months.map(m => {
+                const heightPct = m.count > 0 ? Math.max((m.count / maxVal) * 100, 12) : 0;
                 return `
-                    <div class="flex-1 flex flex-col items-center h-full justify-end group">
-                        <span class="text-[11px] font-bold text-navy-800 mb-1">${m.count}</span>
-                        <div class="w-full max-w-[32px] rounded-t-md transition-all duration-500 ${barColor}" style="height: ${heightPct}%" title="Tháng ${m.key}/2026: ${m.count} hoạt động"></div>
-                        <span class="text-[11px] font-semibold text-navy-500 mt-1.5">${m.label}</span>
+                    <div class="flex flex-col items-center justify-end h-full group">
+                        <span class="text-xs font-bold ${m.count > 0 ? 'text-[#0f2942]' : 'text-slate-300'} mb-1.5">
+                            ${m.count}
+                        </span>
+                        <div class="w-full max-w-[44px] bg-slate-100 rounded-t-lg overflow-hidden flex items-end h-[110px]">
+                            <div
+                                class="w-full rounded-t-lg bar-transition ${m.count > 0 ? 'bg-[#0f2942] group-hover:bg-sky-700' : 'bg-transparent'}"
+                                style="height: ${heightPct}%"
+                            ></div>
+                        </div>
+                        <span class="text-[11px] sm:text-xs font-semibold text-slate-500 mt-2">${m.label}</span>
                     </div>
                 `;
             }).join('');
         }
 
         /**
-         * Render bảng hoạt động của sinh viên có áp dụng bộ lọc theo mã hoạt động
+         * Lọc bảng hoạt động của sinh viên theo mã hoạt động
          */
-        function renderFilteredStudentActivities() {
-            if (!currentStudent) return;
-            const filterText = document.getElementById('filter-activity-input').value.trim().toLowerCase();
+        function filterStudentActivities() {
+            const keyword = document.getElementById('filter-activity-code').value.trim().toLowerCase();
+            const filtered = currentStudentActivities.filter(act =>
+                act.code.toLowerCase().includes(keyword) || act.name.toLowerCase().includes(keyword)
+            );
+            renderStudentTable(filtered);
+        }
 
-            const uniqueCodes = [...new Set(currentStudent.codes)];
-            const list = uniqueCodes
-                .map(code => activityMap.get(code))
-                .filter(Boolean)
-                .sort((a, b) => a.sortDate.localeCompare(b.sortDate))
-                .filter(act => !filterText || act.code.toLowerCase().includes(filterText) || act.name.toLowerCase().includes(filterText));
-
-            const tbody = document.getElementById('res-activities-tbody');
-            const noMatch = document.getElementById('res-no-match');
+        /**
+         * Hiển thị bảng hoạt động cá nhân
+         */
+        function renderStudentTable(list) {
+            const tbody = document.getElementById('res-table-body');
+            const emptyState = document.getElementById('res-table-empty');
 
             if (list.length === 0) {
                 tbody.innerHTML = '';
-                noMatch.classList.remove('hidden');
+                emptyState.classList.remove('hidden');
                 return;
             }
 
-            noMatch.classList.add('hidden');
+            emptyState.classList.add('hidden');
             tbody.innerHTML = list.map((act, idx) => `
-                <tr class="hover:bg-pastel-50/70 transition-colors">
-                    <td class="py-3.5 px-4 sm:px-6 text-center font-semibold text-navy-400">${idx + 1}</td>
+                <tr class="hover:bg-sky-50/60 transition">
+                    <td class="py-3.5 px-4 sm:px-6 text-center text-slate-500 font-medium">${idx + 1}</td>
                     <td class="py-3.5 px-4 sm:px-6">
-                        <span class="inline-block px-2.5 py-1 rounded-md bg-pastel-100 text-navy-900 font-mono text-xs font-bold border border-pastel-200">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-[#0f2942] border border-sky-200 whitespace-nowrap">
                             ${act.code}
                         </span>
                     </td>
-                    <td class="py-3.5 px-4 sm:px-6 text-navy-600 font-medium whitespace-nowrap">${act.date}</td>
-                    <td class="py-3.5 px-4 sm:px-6 font-medium text-navy-900">${act.name}</td>
+                    <td class="py-3.5 px-4 sm:px-6 text-slate-600 font-medium whitespace-nowrap">${act.date}</td>
+                    <td class="py-3.5 px-4 sm:px-6 text-slate-800 font-medium">${act.name}</td>
                 </tr>
             `).join('');
         }
 
         /**
-         * Chuyển đổi tab trong trang Thống kê
+         * Render trang Thống kê chung (KHÔNG có bảng xếp hạng)
          */
-        function switchStatsTab(tab) {
-            currentStatsTab = tab;
-            const btnStudents = document.getElementById('tab-students');
-            const btnActivities = document.getElementById('tab-activities');
-            const panelStudents = document.getElementById('stats-panel-students');
-            const panelActivities = document.getElementById('stats-panel-activities');
-            const searchInput = document.getElementById('stats-search-input');
+        function renderStatsView() {
+            // Render bảng 28 hoạt động
+            const actBody = document.getElementById('stats-activities-body');
+            const maxStudents = 49;
 
-            if (tab === 'students') {
-                btnStudents.className = "px-4 py-2.5 text-sm font-bold border-b-2 border-navy-900 text-navy-900 transition-colors";
-                btnActivities.className = "px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-navy-500 hover:text-navy-800 transition-colors";
-                panelStudents.classList.remove('hidden');
-                panelActivities.classList.add('hidden');
-                searchInput.placeholder = "Tìm kiếm theo tên hoặc MSSV...";
-            } else {
-                btnActivities.className = "px-4 py-2.5 text-sm font-bold border-b-2 border-navy-900 text-navy-900 transition-colors";
-                btnStudents.className = "px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-navy-500 hover:text-navy-800 transition-colors";
-                panelActivities.classList.remove('hidden');
-                panelStudents.classList.add('hidden');
-                searchInput.placeholder = "Tìm kiếm mã hoặc tên hoạt động...";
-            }
-            renderStatsTables();
+            actBody.innerHTML = ACTIVITIES.map(act => {
+                const pct = Math.round((act.count / maxStudents) * 100);
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-4 sm:px-6 text-center text-slate-500 font-medium">${act.stt}</td>
+                        <td class="py-3 px-4 sm:px-6">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-100 text-[#0f2942] border border-sky-200 whitespace-nowrap">
+                                ${act.code}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 sm:px-6 text-slate-600 whitespace-nowrap">${act.date}</td>
+                        <td class="py-3 px-4 sm:px-6 text-slate-800 font-medium">${act.name}</td>
+                        <td class="py-3 px-4 sm:px-6 text-right">
+                            <div class="flex items-center justify-end gap-2.5">
+                                <div class="hidden sm:block w-20 bg-slate-100 rounded-full h-2 overflow-hidden">
+                                    <div class="bg-[#0f2942] h-full rounded-full" style="width: ${pct}%"></div>
+                                </div>
+                                <span class="font-bold text-[#0f2942] min-w-[2.5rem] text-right">${act.count}</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render danh sách 49 sinh viên theo thứ tự gốc
+            filterStatsStudents();
         }
 
         /**
-         * Render 2 bảng trong trang Thống kê chung
+         * Lọc danh sách sinh viên trong trang Thống kê
          */
-        function renderStatsTables() {
-            const query = document.getElementById('stats-search-input').value.trim().toLowerCase();
-
-            // 1. Bảng xếp hạng sinh viên
-            const filteredStudents = sortedStudentsForRank.filter(s =>
-                !query || s.name.toLowerCase().includes(query) || s.mssv.toLowerCase().includes(query)
+        function filterStatsStudents() {
+            const keyword = document.getElementById('stats-student-search').value.trim().toLowerCase();
+            const filtered = STUDENTS.filter(s =>
+                s.name.toLowerCase().includes(keyword) || s.mssv.toLowerCase().includes(keyword)
             );
-            document.getElementById('stats-students-tbody').innerHTML = filteredStudents.map(s => {
-                const rank = rankMap.get(s.mssv);
-                const pct = Math.round((s.count / ACTIVITIES.length) * 100);
-                return `
-                    <tr class="hover:bg-pastel-50/70 transition-colors">
-                        <td class="py-3.5 px-4 sm:px-6 text-center font-bold text-navy-700">#${rank}</td>
-                        <td class="py-3.5 px-4 sm:px-6 font-mono text-xs sm:text-sm font-semibold text-navy-600">${s.mssv}</td>
-                        <td class="py-3.5 px-4 sm:px-6 font-semibold text-navy-900">${s.name}</td>
-                        <td class="py-3.5 px-4 sm:px-6 text-center">
-                            <span class="inline-flex items-center justify-center w-9 h-7 rounded-lg bg-navy-900 text-white font-bold text-xs">
-                                ${s.count}
-                            </span>
-                        </td>
-                        <td class="py-3.5 px-4 sm:px-6">
-                            <div class="flex items-center gap-2">
-                                <div class="flex-grow bg-navy-100 rounded-full h-2 overflow-hidden">
-                                    <div class="bg-navy-700 h-2 rounded-full" style="width: ${pct}%"></div>
-                                </div>
-                                <span class="text-xs font-semibold text-navy-600 w-9 text-right">${pct}%</span>
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-4 sm:px-6 text-center">
-                            <button onclick="quickLookup('${s.mssv}')" class="px-3 py-1 rounded-lg bg-pastel-100 hover:bg-pastel-200 text-navy-900 text-xs font-bold transition-colors">
-                                Xem
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('') || `<tr><td colspan="6" class="py-8 text-center text-navy-500">Không tìm thấy sinh viên phù hợp.</td></tr>`;
 
-            // 2. Bảng số lượng tham gia theo hoạt động
-            const filteredActivities = ACTIVITIES.filter(a =>
-                !query || a.code.toLowerCase().includes(query) || a.name.toLowerCase().includes(query)
-            );
-            document.getElementById('stats-activities-tbody').innerHTML = filteredActivities.map(a => {
-                const pct = Math.round((a.count / STUDENTS.length) * 100);
-                return `
-                    <tr class="hover:bg-pastel-50/70 transition-colors">
-                        <td class="py-3.5 px-4 sm:px-6 text-center font-semibold text-navy-400">${a.stt}</td>
-                        <td class="py-3.5 px-4 sm:px-6">
-                            <span class="inline-block px-2.5 py-1 rounded-md bg-pastel-100 text-navy-900 font-mono text-xs font-bold border border-pastel-200">
-                                ${a.code}
-                            </span>
-                        </td>
-                        <td class="py-3.5 px-4 sm:px-6 text-navy-600 font-medium whitespace-nowrap">${a.date}</td>
-                        <td class="py-3.5 px-4 sm:px-6 font-medium text-navy-900">${a.name}</td>
-                        <td class="py-3.5 px-4 sm:px-6 text-center font-bold text-navy-900">${a.count}</td>
-                        <td class="py-3.5 px-4 sm:px-6">
-                            <div class="flex items-center gap-2">
-                                <div class="flex-grow bg-navy-100 rounded-full h-2 overflow-hidden">
-                                    <div class="bg-pastel-500 h-2 rounded-full" style="width: ${pct}%"></div>
-                                </div>
-                                <span class="text-xs font-semibold text-navy-600 w-9 text-right">${pct}%</span>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('') || `<tr><td colspan="6" class="py-8 text-center text-navy-500">Không tìm thấy hoạt động phù hợp.</td></tr>`;
+            const tbody = document.getElementById('stats-students-body');
+            const emptyState = document.getElementById('stats-students-empty');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = filtered.map(s => `
+                <tr class="hover:bg-sky-50/50 transition">
+                    <td class="py-3 px-4 sm:px-6 text-center text-slate-500 font-medium">${s.stt}</td>
+                    <td class="py-3 px-4 sm:px-6 font-mono font-semibold text-[#0f2942]">${s.mssv}</td>
+                    <td class="py-3 px-4 sm:px-6 text-slate-800 font-medium">${s.name}</td>
+                    <td class="py-3 px-4 sm:px-6 text-center">
+                        <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0f2942] font-bold text-xs min-w-[2.2rem]">
+                            ${s.codes.length}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 sm:px-6 text-center">
+                        <button onclick="quickSearch('${s.mssv}')" class="text-xs font-semibold text-[#0f2942] hover:text-sky-700 hover:underline">
+                            Xem hồ sơ
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
-        // Khởi tạo ứng dụng và lắng nghe phím Enter
-        document.addEventListener('DOMContentLoaded', () => {
-            validateData();
-            const input = document.getElementById('mssv-input');
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handleSearch();
-                }
-            });
-            input.addEventListener('input', () => {
-                document.getElementById('search-error').classList.add('hidden');
-            });
+        /**
+         * Tự động kiểm tra toàn vẹn dữ liệu khi khởi chạy ứng dụng
+         */
+        function runDataIntegrityCheck() {
+            const totalStudents = STUDENTS.length;
+            const totalActivities = ACTIVITIES.length;
+            const totalPersonalParticipations = STUDENTS.reduce((sum, s) => sum + s.codes.length, 0);
+            const totalActivityParticipations = ACTIVITIES.reduce((sum, a) => sum + a.count, 0);
+
+            document.getElementById('home-total-students').textContent = totalStudents;
+            document.getElementById('home-total-activities').textContent = totalActivities;
+            document.getElementById('home-total-participations').textContent = totalPersonalParticipations;
+
+            if (
+                totalStudents !== 49 ||
+                totalActivities !== 28 ||
+                totalPersonalParticipations !== 350 ||
+                totalActivityParticipations !== 350
+            ) {
+                console.warn('Cảnh báo đối chiếu dữ liệu:', {
+                    totalStudents,
+                    totalActivities,
+                    totalPersonalParticipations,
+                    totalActivityParticipations
+                });
+            }
+        }
+
+        // Lắng nghe phím Enter tại ô nhập MSSV
+        document.getElementById('mssv-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                handleSearch();
+            }
         });
+
+        // Khởi chạy kiểm tra dữ liệu khi tải trang
+        window.onload = function () {
+            runDataIntegrityCheck();
+            document.getElementById('mssv-input').focus();
+        };
     </script>
 </body>
 </html>
