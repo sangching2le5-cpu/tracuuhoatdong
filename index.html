@@ -962,6 +962,84 @@
             padding: 0.75rem 0.9rem;
         }
 
+        /* Khu vực tổng điểm tự đánh giá (mặc định ẩn) */
+        .self-summary-panel {
+            margin-top: 1rem;
+            background-color: var(--pastel-blue);
+            border: 1.5px solid var(--pastel-blue-border);
+            border-radius: var(--radius-md);
+            padding: 1.1rem;
+        }
+
+        .self-summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .self-summary-header h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .self-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.65rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .self-stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem;
+        }
+
+        .self-stat-card.highlight {
+            border-color: var(--accent-orange-border);
+            background-color: var(--accent-orange-soft);
+        }
+
+        .self-stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .self-stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .self-stat-card.highlight .self-stat-value {
+            color: var(--accent-orange);
+        }
+
+        .self-summary-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .rubric-footer-actions {
+            margin-top: 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
         .bottom-actions {
             margin-top: 1.5rem;
             display: flex;
@@ -1232,6 +1310,53 @@
                 </div>
 
                 <div id="rubricGroupsContainer"></div>
+
+                <div class="rubric-footer-actions">
+                    <button type="button" class="btn-primary" id="viewSelfSummaryBtn" style="width: auto; min-height: 44px; padding: 0.65rem 1.25rem;">
+                        Xem kết quả tự đánh giá
+                    </button>
+                </div>
+
+                <!-- Khu vực tổng điểm tự đánh giá (chỉ hiện khi sinh viên nhấn nút) -->
+                <div class="self-summary-panel hidden" id="selfSummaryPanel" aria-live="polite">
+                    <div class="self-summary-header">
+                        <h4>Kết quả tự đánh giá (tạm tính)</h4>
+                        <button type="button" class="btn-secondary" id="hideSelfSummaryBtn" style="min-height: 36px; padding: 0.35rem 0.85rem; font-size: 13px;">
+                            Ẩn kết quả
+                        </button>
+                    </div>
+                    <div class="self-summary-grid">
+                        <div class="self-stat-card highlight">
+                            <div class="self-stat-label">Tổng điểm tự đánh giá</div>
+                            <div class="self-stat-value" id="sumTotalScore">0</div>
+                        </div>
+                        <div class="self-stat-card">
+                            <div class="self-stat-label">Mục I (tối đa 30)</div>
+                            <div class="self-stat-value" id="sumSecI">0</div>
+                        </div>
+                        <div class="self-stat-card">
+                            <div class="self-stat-label">Mục II (tối đa 25)</div>
+                            <div class="self-stat-value" id="sumSecII">0</div>
+                        </div>
+                        <div class="self-stat-card">
+                            <div class="self-stat-label">Mục III (tối đa 25)</div>
+                            <div class="self-stat-value" id="sumSecIII">0</div>
+                        </div>
+                        <div class="self-stat-card">
+                            <div class="self-stat-label">Mục IV (tối đa 20)</div>
+                            <div class="self-stat-value" id="sumSecIV">0</div>
+                        </div>
+                        <div class="self-stat-card">
+                            <div class="self-stat-label">Đã nhập / Chưa nhập</div>
+                            <div class="self-stat-value" id="sumEnteredCounts">0 / 0</div>
+                        </div>
+                    </div>
+                    <div class="self-summary-footer">
+                        <span id="selfSummaryNote">
+                            Đây là kết quả tự đánh giá do sinh viên nhập, chỉ mang tính tham khảo. Điểm chính thức do đơn vị có thẩm quyền xác nhận.
+                        </span>
+                    </div>
+                </div>
 
                 <div class="rubric-footnote">
                     <strong>Lưu ý:</strong> Website chỉ trình bày tiêu chí và mức điểm tham khảo theo phiếu PDF; không tự điền cột sinh viên tự đánh giá hay CVHT đánh giá và không thay thế phiếu chính thức. Liên kết mã <strong>YTKN</strong> vẫn giữ nguyên theo dữ liệu gốc (<strong>I.2.2*</strong>), cần xác nhận quy định riêng trước khi đối chiếu chính thức.
@@ -1543,6 +1668,23 @@
         const cancelClearBtn = document.getElementById("cancelClearBtn");
         const printName = document.getElementById("printName");
         const printId = document.getElementById("printId");
+        const viewSelfSummaryBtn = document.getElementById("viewSelfSummaryBtn");
+        const hideSelfSummaryBtn = document.getElementById("hideSelfSummaryBtn");
+        const selfSummaryPanel = document.getElementById("selfSummaryPanel");
+        const sumTotalScore = document.getElementById("sumTotalScore");
+        const sumSecI = document.getElementById("sumSecI");
+        const sumSecII = document.getElementById("sumSecII");
+        const sumSecIII = document.getElementById("sumSecIII");
+        const sumSecIV = document.getElementById("sumSecIV");
+        const sumEnteredCounts = document.getElementById("sumEnteredCounts");
+        const selfSummaryNote = document.getElementById("selfSummaryNote");
+
+        const SECTION_CAPS = {
+            "muc-i": 30,
+            "muc-ii": 25,
+            "muc-iii": 25,
+            "muc-iv": 20
+        };
 
         let activeStudentId = null;
         const STORAGE_PREFIX = "TAB_K50_SELF_DRL_";
@@ -1760,9 +1902,95 @@
             if (!activeStudentId) return;
             removeSelfScores(activeStudentId);
             clearConfirmBox.classList.remove("visible");
+            selfSummaryPanel.classList.add("hidden");
             renderRubricSections({});
             rubricStatus.textContent = `Đã xóa điểm tự đánh giá của MSSV ${activeStudentId}.`;
             rubricStatus.classList.remove("error");
+        });
+
+        function formatScoreNum(val) {
+            return Number.isInteger(val) ? String(val) : val.toFixed(2).replace(/\.?0+$/, "");
+        }
+
+        function computeSelfSummary() {
+            const itemLookup = new Map();
+            rubricSectionsData.forEach(sec => sec.items.forEach(it => itemLookup.set(it.code, it)));
+
+            const sectionTotals = {
+                "muc-i": 0,
+                "muc-ii": 0,
+                "muc-iii": 0,
+                "muc-iv": 0
+            };
+
+            let enteredCount = 0;
+            let missingCount = 0;
+            let hasInvalid = false;
+
+            rubricSectionsData.forEach(sec => {
+                let rawSecSum = 0;
+                sec.items.forEach(item => {
+                    const input = document.getElementById(`score-${item.code}`);
+                    const rawVal = input ? input.value : "";
+                    if (rawVal === "" || rawVal === null || rawVal === undefined) {
+                        missingCount += 1;
+                        return;
+                    }
+                    const check = validateScoreValue(rawVal, item);
+                    if (!check.valid) {
+                        hasInvalid = true;
+                        if (input) input.classList.add("invalid");
+                        return;
+                    }
+                    enteredCount += 1;
+                    rawSecSum += check.value;
+                });
+                const cap = SECTION_CAPS[sec.id] ?? rawSecSum;
+                sectionTotals[sec.id] = Math.min(rawSecSum, cap);
+            });
+
+            const total =
+                sectionTotals["muc-i"] +
+                sectionTotals["muc-ii"] +
+                sectionTotals["muc-iii"] +
+                sectionTotals["muc-iv"];
+
+            return {
+                hasInvalid,
+                enteredCount,
+                missingCount,
+                sectionTotals,
+                total
+            };
+        }
+
+        viewSelfSummaryBtn.addEventListener("click", () => {
+            if (!activeStudentId) return;
+            const summary = computeSelfSummary();
+            if (summary.hasInvalid) {
+                rubricStatus.textContent = "Có ô điểm tự đánh giá không hợp lệ. Vui lòng kiểm tra lại trước khi xem kết quả.";
+                rubricStatus.classList.add("error");
+                return;
+            }
+
+            sumSecI.textContent = formatScoreNum(summary.sectionTotals["muc-i"]);
+            sumSecII.textContent = formatScoreNum(summary.sectionTotals["muc-ii"]);
+            sumSecIII.textContent = formatScoreNum(summary.sectionTotals["muc-iii"]);
+            sumSecIV.textContent = formatScoreNum(summary.sectionTotals["muc-iv"]);
+            sumTotalScore.textContent = formatScoreNum(summary.total);
+            sumEnteredCounts.textContent = `${summary.enteredCount} / ${summary.missingCount}`;
+
+            const statusPrefix = summary.missingCount > 0
+                ? `Kết quả tạm tính (còn ${summary.missingCount} tiêu chí chưa nhập). `
+                : "Đã nhập đầy đủ các tiêu chí. ";
+            selfSummaryNote.textContent = `${statusPrefix}Đây là kết quả tự đánh giá do sinh viên nhập, chỉ mang tính tham khảo. Điểm chính thức do đơn vị có thẩm quyền xác nhận.`;
+
+            selfSummaryPanel.classList.remove("hidden");
+            selfSummaryPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        hideSelfSummaryBtn.addEventListener("click", () => {
+            selfSummaryPanel.classList.add("hidden");
         });
 
         exportPdfBtn.addEventListener("click", () => {
@@ -1789,6 +2017,7 @@
             historyTitle.textContent = "Lịch sử hoạt động";
             timelineList.innerHTML = "";
             clearConfirmBox.classList.remove("visible");
+            selfSummaryPanel.classList.add("hidden");
             rubricStatus.textContent = "Chưa có thay đổi chưa lưu.";
             rubricStatus.classList.remove("error");
             renderRubricSections({});
