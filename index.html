@@ -584,6 +584,384 @@
             display: inline-block;
         }
 
+        /* ==================== PHIẾU ĐÁNH GIÁ KẾT QUẢ RÈN LUYỆN ==================== */
+        .rubric-section {
+            margin-top: 1.5rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            padding: 1.25rem;
+        }
+
+        .rubric-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .rubric-header h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1.35;
+        }
+
+        .rubric-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .rubric-summary-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .rubric-cap-chip {
+            background-color: var(--pastel-blue);
+            border: 1px solid var(--pastel-blue-border);
+            border-radius: var(--radius-sm);
+            padding: 0.65rem 0.75rem;
+        }
+
+        .rubric-cap-chip strong {
+            display: block;
+            font-size: 13px;
+            color: var(--primary-dark);
+        }
+
+        .rubric-cap-chip span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-orange);
+        }
+
+        .rubric-group {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 0.85rem;
+            overflow: hidden;
+            background-color: var(--bg-card);
+        }
+
+        .rubric-group:last-of-type {
+            margin-bottom: 0.75rem;
+        }
+
+        .rubric-group-toggle {
+            width: 100%;
+            min-height: 52px;
+            background-color: #f8fbff;
+            color: var(--text-strong);
+            border: none;
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.15s ease;
+        }
+
+        .rubric-group-toggle:hover {
+            background-color: var(--pastel-blue);
+        }
+
+        .rubric-group-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.4;
+        }
+
+        .rubric-group-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .rubric-max-badge {
+            background-color: var(--accent-orange-soft);
+            border: 1px solid var(--accent-orange-border);
+            color: var(--accent-orange);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .rubric-toggle-state {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .rubric-group-body {
+            display: none;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .rubric-group-body.open {
+            display: block;
+        }
+
+        .rubric-row {
+            display: grid;
+            grid-template-columns: 78px 1fr 145px;
+            gap: 0.85rem;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid #edf2f7;
+            align-items: start;
+        }
+
+        .rubric-row:last-child {
+            border-bottom: none;
+        }
+
+        .rubric-code {
+            font-family: "Inter", ui-monospace, monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background-color: var(--pastel-blue);
+            border: 1px solid var(--pastel-blue-border);
+            border-radius: 6px;
+            padding: 0.2rem 0.45rem;
+            text-align: center;
+        }
+
+        .rubric-content {
+            font-size: 14px;
+            color: var(--text-main);
+            line-height: 1.55;
+        }
+
+        .rubric-content ul {
+            margin-top: 0.35rem;
+            padding-left: 1.15rem;
+        }
+
+        .rubric-deduction {
+            margin-top: 0.4rem;
+            font-size: 13px;
+            color: var(--danger-text);
+            background-color: var(--danger-bg);
+            border-left: 3px solid var(--danger-border);
+            padding: 0.35rem 0.6rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .rubric-score {
+            text-align: right;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-orange);
+            background-color: var(--accent-orange-soft);
+            border: 1px solid var(--accent-orange-border);
+            border-radius: 6px;
+            padding: 0.3rem 0.55rem;
+        }
+
+        .rubric-row.editable-row {
+            grid-template-columns: 76px 1fr 132px 128px 104px;
+            align-items: center;
+        }
+
+        .rubric-input-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .rubric-input-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .rubric-score-input {
+            width: 100%;
+            min-height: 38px;
+            padding: 0.4rem 0.55rem;
+            border: 1.5px solid var(--pastel-blue-border);
+            background-color: var(--pastel-blue);
+            color: var(--text-strong);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: "Inter", ui-monospace, monospace;
+            outline: none;
+        }
+
+        .rubric-score-input:focus {
+            background-color: var(--bg-card);
+            border-color: var(--primary-dark);
+        }
+
+        .rubric-score-input.invalid {
+            border-color: var(--danger-text);
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .rubric-input-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        .rubric-input-hint.error {
+            color: var(--danger-text);
+            font-weight: 600;
+        }
+
+        .cvht-readonly-box {
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            padding: 0.45rem 0.55rem;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rubric-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            margin-bottom: 0.95rem;
+            padding: 0.75rem 0.9rem;
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+        }
+
+        .rubric-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .btn-save {
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            border: none;
+            min-height: 40px;
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-save:hover {
+            background-color: #172c6b;
+        }
+
+        .btn-danger-outline {
+            background-color: var(--bg-card);
+            color: var(--danger-text);
+            border: 1.5px solid var(--danger-border);
+            min-height: 40px;
+            padding: 0.55rem 0.95rem;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-danger-outline:hover {
+            background-color: var(--danger-bg);
+        }
+
+        .rubric-status {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .rubric-status.error {
+            color: var(--danger-text);
+        }
+
+        .confirm-inline {
+            display: none;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 0.65rem 0.85rem;
+            background-color: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: var(--danger-text);
+            font-weight: 600;
+        }
+
+        .confirm-inline.visible {
+            display: flex;
+        }
+
+        .print-only-header {
+            display: none;
+        }
+
+        @media print {
+            header, .result-topbar, .rules-panel, .bottom-actions, footer,
+            .rubric-toolbar, .rubric-toggle-state, .rubric-input-hint {
+                display: none !important;
+            }
+            body {
+                background: #ffffff;
+                color: #000000;
+            }
+            .print-only-header {
+                display: block;
+                margin-bottom: 1rem;
+                padding-bottom: 0.6rem;
+                border-bottom: 1.5px solid #1e3a8a;
+            }
+            .rubric-group-body {
+                display: block !important;
+            }
+            .rubric-score-input {
+                border: 1px solid #94a3b8;
+                background: #ffffff;
+            }
+        }
+
+        .rubric-footnote {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 0.9rem;
+        }
+
         .bottom-actions {
             margin-top: 1.5rem;
             display: flex;
@@ -622,6 +1000,24 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
+            }
+            .rubric-summary-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .rubric-row {
+                grid-template-columns: 1fr;
+                gap: 0.45rem;
+            }
+            .rubric-row.editable-row {
+                grid-template-columns: 1fr;
+                gap: 0.55rem;
+            }
+            .rubric-code {
+                justify-self: start;
+            }
+            .rubric-score {
+                text-align: left;
+                justify-self: start;
             }
             .rules-grid {
                 grid-template-columns: 1fr;
@@ -717,30 +1113,30 @@
                 </div>
             </div>
 
-            <!-- Lịch sử hoạt động (Bảng 6 cột) -->
-            <div class="history-section">
+            <!-- Bảng lịch sử hoạt động (6 cột) -->
+            <section class="history-section" aria-label="Lịch sử hoạt động cá nhân">
                 <div class="section-header">
                     <h3 id="historyTitle">Lịch sử hoạt động</h3>
-                    <span class="sort-badge">Cũ nhất &rarr; Mới nhất</span>
+                    <span class="sort-badge">Sắp xếp: Cũ đến mới</span>
                 </div>
                 <div class="table-wrapper">
-                    <table class="activity-table" aria-label="Bảng lịch sử hoạt động cá nhân">
+                    <table class="activity-table">
                         <thead>
                             <tr>
                                 <th class="col-stt">STT</th>
-                                <th>MÃ HOẠT ĐỘNG</th>
-                                <th>NGÀY</th>
-                                <th>TÊN HOẠT ĐỘNG</th>
-                                <th>MỤC ĐRL</th>
-                                <th>ĐIỂM</th>
+                                <th>Mã HĐ</th>
+                                <th>Ngày</th>
+                                <th>Tên hoạt động</th>
+                                <th>Mục ĐRL</th>
+                                <th>Điểm</th>
                             </tr>
                         </thead>
                         <tbody id="timelineList"></tbody>
                     </table>
                 </div>
-            </div>
+            </section>
 
-            <!-- Quy định tính điểm ĐRL (Có thể mở rộng / thu gọn) -->
+            <!-- Quy định tính điểm ĐRL - Thu gọn / Mở rộng -->
             <div class="rules-panel">
                 <button
                     type="button"
@@ -783,6 +1179,64 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Phiếu đánh giá kết quả rèn luyện sinh viên (Cơ sở Tân An - HKI NH 2026-2027) -->
+            <section class="rubric-section" aria-label="Phiếu đánh giá kết quả rèn luyện sinh viên">
+                <div class="print-only-header" id="printHeader">
+                    <strong>PHIẾU TỰ ĐÁNH GIÁ KẾT QUẢ RÈN LUYỆN (BẢN THAM KHẢO)</strong><br>
+                    Sinh viên: <span id="printName">-</span> &bull; MSSV: <span id="printId">-</span> &bull; Lớp: TAB-K50
+                </div>
+                <div class="rubric-header">
+                    <div>
+                        <h3>Phiếu đánh giá kết quả rèn luyện sinh viên</h3>
+                        <p class="rubric-subtitle">
+                            Cơ sở Tân An – Học kỳ I năm học 2026–2027 (01a.2027-CTSV-VL) &bull; Điểm quy định (cam) &bull; SV tự đánh giá (xanh) &bull; CVHT (chỉ đọc)
+                        </p>
+                    </div>
+                    <span class="sort-badge">4 nhóm tiêu chí (I – IV)</span>
+                </div>
+
+                <div class="rubric-toolbar">
+                    <div class="rubric-actions">
+                        <button type="button" class="btn-save" id="saveSelfScoresBtn">Lưu điểm tự đánh giá</button>
+                        <button type="button" class="btn-danger-outline" id="clearSelfScoresBtn">Xóa điểm đã nhập</button>
+                        <button type="button" class="btn-secondary" id="exportPdfBtn">Xuất phiếu tự đánh giá PDF</button>
+                    </div>
+                    <div class="rubric-status" id="rubricStatus" aria-live="polite">
+                        Chưa có thay đổi chưa lưu.
+                    </div>
+                    <div class="confirm-inline" id="clearConfirmBox" role="alert">
+                        <span>Xác nhận xóa toàn bộ điểm tự đánh giá của MSSV này trên trình duyệt?</span>
+                        <button type="button" class="btn-danger-outline" id="confirmClearBtn">Đồng ý xóa</button>
+                        <button type="button" class="btn-secondary" id="cancelClearBtn">Hủy</button>
+                    </div>
+                </div>
+
+                <div class="rubric-summary-strip">
+                    <div class="rubric-cap-chip">
+                        <strong>Mục I – Học tập</strong>
+                        <span>Tối đa 30 điểm</span>
+                    </div>
+                    <div class="rubric-cap-chip">
+                        <strong>Mục II – Nội quy</strong>
+                        <span>Tối đa 25 điểm</span>
+                    </div>
+                    <div class="rubric-cap-chip">
+                        <strong>Mục III – Hoạt động</strong>
+                        <span>Tối đa 25 điểm</span>
+                    </div>
+                    <div class="rubric-cap-chip">
+                        <strong>Mục IV – Cán bộ &amp; thành tích</strong>
+                        <span>Tối đa 20 điểm</span>
+                    </div>
+                </div>
+
+                <div id="rubricGroupsContainer"></div>
+
+                <div class="rubric-footnote">
+                    <strong>Lưu ý:</strong> Website chỉ trình bày tiêu chí và mức điểm tham khảo theo phiếu PDF; không tự điền cột sinh viên tự đánh giá hay CVHT đánh giá và không thay thế phiếu chính thức. Liên kết mã <strong>YTKN</strong> vẫn giữ nguyên theo dữ liệu gốc (<strong>I.2.2*</strong>), cần xác nhận quy định riêng trước khi đối chiếu chính thức.
+                </div>
+            </section>
 
             <div class="bottom-actions">
                 <button type="button" class="btn-secondary" id="backToTopBtn">
@@ -888,6 +1342,178 @@
         const studentMap = new Map();
         studentsData.forEach(st => studentMap.set(st.id.toUpperCase(), st));
 
+        /* ==================== PHIẾU ĐÁNH GIÁ RÈN LUYỆN (I – IV) ==================== */
+        const rubricSectionsData = [
+            {
+                id: "muc-i",
+                title: "Mục I – Ý thức, thái độ và kết quả học tập",
+                maxLabel: "0–30 điểm",
+                defaultOpen: true,
+                items: [
+                    {
+                        code: "I.1",
+                        content: "Vượt khó, phấn đấu trong học tập: I.1.1 Đi học đầy đủ, đúng giờ, nghiêm túc trong giờ học, có tài liệu, giáo trình môn học; I.1.2 Không vi phạm quy chế thi, kiểm tra.",
+                        deduction: "Thi lần 2: -1 điểm/môn (đối với SV rớt môn lần 1); Bị cấm thi: -2 điểm/môn; Không hoàn thành Tuần SHCD: -10 điểm; Vi phạm quy chế thi/kiểm tra: -5 điểm/lần.",
+                        score: "+5 / +6 điểm",
+                        minScore: -15,
+                        maxScore: 6
+                    },
+                    {
+                        code: "I.1.3",
+                        content: "Kết quả học tập: Xuất sắc (từ 3.6–3.5 theo phiếu) +10 điểm; Giỏi (từ 3.2–3.0) +8 điểm; Khá (từ 2.5) +6 điểm.",
+                        deduction: "",
+                        score: "Tối đa +10",
+                        minScore: 0,
+                        maxScore: 10
+                    },
+                    {
+                        code: "I.2",
+                        content: "Tham gia hội nghị, hội thảo: I.2.1 Báo cáo bài cấp khoa (+2 điểm); I.2.2 Báo cáo bài cấp trường (+3 điểm).",
+                        deduction: "",
+                        score: "+2 / +3 điểm",
+                        minScore: 0,
+                        maxScore: 3
+                    },
+                    {
+                        code: "I.3",
+                        content: "Tham gia nghiên cứu khoa học hoặc ý tưởng, sáng kiến được công nhận: cấp khoa +2 điểm; cấp trường trở lên +3 điểm.",
+                        deduction: "",
+                        score: "Tối đa +3",
+                        minScore: 0,
+                        maxScore: 3
+                    },
+                    {
+                        code: "I.4",
+                        content: "Tham gia các cuộc thi (Olympic Mác–Lênin, lịch sử truyền thống...): Có tham gia +1; Đạt giải cấp trường +2; Đạt giải cấp cao hơn +3.",
+                        deduction: "",
+                        score: "+1 / +2 / +3",
+                        minScore: 0,
+                        maxScore: 3
+                    },
+                    {
+                        code: "I.5",
+                        content: "Tham gia khóa học kỹ năng thực hành xã hội có chứng nhận của đơn vị tham gia.",
+                        deduction: "",
+                        score: "+3 điểm",
+                        minScore: 0,
+                        maxScore: 3
+                    }
+                ]
+            },
+            {
+                id: "muc-ii",
+                title: "Mục II – Chấp hành pháp luật và nội quy, quy chế",
+                maxLabel: "0–25 điểm",
+                defaultOpen: false,
+                items: [
+                    {
+                        code: "II.1",
+                        content: "Đóng các loại phí (học phí, đoàn phí, quỹ lớp...) đầy đủ, đúng thời gian quy định.",
+                        deduction: "Đóng trễ học phí/BHYT: -3 điểm; Đóng trễ phí khác của lớp: -1 điểm/lần.",
+                        score: "Tối đa +5",
+                        minScore: -5,
+                        maxScore: 5
+                    },
+                    {
+                        code: "II.2",
+                        content: "Giữ gìn vệ sinh và môi trường trong trường, lớp học, giảng đường (có xác nhận Đoàn khoa/Đoàn trường).",
+                        deduction: "",
+                        score: "+3 điểm",
+                        minScore: 0,
+                        maxScore: 3
+                    },
+                    {
+                        code: "II.3",
+                        content: "Thực hiện tốt nếp sống văn hóa theo quy định (trang phục, bảng tên, không dùng điện thoại trong giờ học, không hút thuốc lá...).",
+                        deduction: "Không thực hiện đúng quy định: -1 điểm/lần (CVHT và BCS lớp xét).",
+                        score: "+7 điểm",
+                        minScore: -7,
+                        maxScore: 7
+                    },
+                    {
+                        code: "II.4",
+                        content: "Tham gia đầy đủ sinh hoạt lớp, chi đoàn, CLB (CVHT và lớp xét theo tình hình SV cụ thể).",
+                        deduction: "",
+                        score: "+5 điểm",
+                        minScore: 0,
+                        maxScore: 5
+                    },
+                    {
+                        code: "II.5",
+                        content: "Không vi phạm quy chế nội trú, ngoại trú.",
+                        deduction: "Không thực hiện đúng quy định: -1 điểm/lần.",
+                        score: "+5 điểm",
+                        minScore: -5,
+                        maxScore: 5
+                    }
+                ]
+            },
+            {
+                id: "muc-iii",
+                title: "Mục III – Tham gia hoạt động chính trị – xã hội, VH–VN, TDTT",
+                maxLabel: "0–25 điểm",
+                defaultOpen: false,
+                items: [
+                    {
+                        code: "III.1",
+                        content: "Hoạt động thể thao, văn hóa, văn nghệ: Cấp khoa +6; Cấp trường +8; Cấp thành phố +10; Đạt giải từ cấp trường trở lên +10.",
+                        deduction: "",
+                        score: "Tối đa +10",
+                        minScore: 0,
+                        maxScore: 10
+                    },
+                    {
+                        code: "III.2",
+                        content: "Hoạt động công ích, tình nguyện, công tác xã hội, tuyên truyền: Tham gia +2 điểm/hoạt động; Thành viên BTC +4 điểm/hoạt động.",
+                        deduction: "",
+                        score: "+2 / +4 / HĐ",
+                        minScore: 0,
+                        maxScore: 25
+                    },
+                    {
+                        code: "III.3",
+                        content: "Hoạt động được khoa, trường điều động, có mặt đầy đủ để ủng hộ, cổ vũ.",
+                        deduction: "Không tham gia theo danh sách điều động: -1 điểm/lần.",
+                        score: "+1 / HĐ (max 5)",
+                        minScore: -5,
+                        maxScore: 5
+                    }
+                ]
+            },
+            {
+                id: "muc-iv",
+                title: "Mục IV – Công tác cán bộ, đoàn thể và thành tích",
+                maxLabel: "0–20 điểm",
+                defaultOpen: false,
+                items: [
+                    {
+                        code: "IV.1",
+                        content: "Lớp trưởng, Bí thư Chi đoàn, Ủy viên BCH cấp cao hơn, BCH Hội SV trường, Liên chi hội trưởng, Chi hội trưởng, Đội trưởng hoàn thành tốt nhiệm vụ.",
+                        deduction: "Lưu ý: Không mặc định +15 khi là BCS nếu chưa có đánh giá hoàn thành nhiệm vụ.",
+                        score: "+15 điểm",
+                        minScore: 0,
+                        maxScore: 15
+                    },
+                    {
+                        code: "IV.2",
+                        content: "Thành viên BCS lớp, BCH Chi đoàn, Liên chi hội SV, Chi hội SV (trừ mục IV.1) hoàn thành tốt nhiệm vụ.",
+                        deduction: "",
+                        score: "+10 điểm",
+                        minScore: 0,
+                        maxScore: 10
+                    },
+                    {
+                        code: "IV.3",
+                        content: "Thành tích học tập, rèn luyện: Giấy khen cấp trường +10; Cấp TP/khu vực +15; Cấp TW/toàn quốc +20; Điểm TB học kỳ sau cao hơn học kỳ trước +20 (theo ghi chú 2); Kết nạp Đảng/đối tượng Đảng +20.",
+                        deduction: "",
+                        score: "Tối đa +20",
+                        minScore: 0,
+                        maxScore: 20
+                    }
+                ]
+            }
+        ];
+
         /* ==================== PHẦN TỬ DOM ==================== */
         const lookupView = document.getElementById("lookupView");
         const resultView = document.getElementById("resultView");
@@ -907,6 +1533,244 @@
         const resTotal = document.getElementById("resTotal");
         const historyTitle = document.getElementById("historyTitle");
         const timelineList = document.getElementById("timelineList");
+        const rubricGroupsContainer = document.getElementById("rubricGroupsContainer");
+        const saveSelfScoresBtn = document.getElementById("saveSelfScoresBtn");
+        const clearSelfScoresBtn = document.getElementById("clearSelfScoresBtn");
+        const exportPdfBtn = document.getElementById("exportPdfBtn");
+        const rubricStatus = document.getElementById("rubricStatus");
+        const clearConfirmBox = document.getElementById("clearConfirmBox");
+        const confirmClearBtn = document.getElementById("confirmClearBtn");
+        const cancelClearBtn = document.getElementById("cancelClearBtn");
+        const printName = document.getElementById("printName");
+        const printId = document.getElementById("printId");
+
+        let activeStudentId = null;
+        const STORAGE_PREFIX = "TAB_K50_SELF_DRL_";
+
+        function getStorageKey(mssv) {
+            return `${STORAGE_PREFIX}${String(mssv || "").toUpperCase()}`;
+        }
+
+        function loadSelfScores(mssv) {
+            try {
+                const raw = localStorage.getItem(getStorageKey(mssv));
+                if (!raw) return {};
+                const parsed = JSON.parse(raw);
+                return parsed && typeof parsed === "object" ? parsed : {};
+            } catch (err) {
+                return {};
+            }
+        }
+
+        function saveSelfScores(mssv, scoresObj) {
+            localStorage.setItem(getStorageKey(mssv), JSON.stringify(scoresObj));
+        }
+
+        function removeSelfScores(mssv) {
+            localStorage.removeItem(getStorageKey(mssv));
+        }
+
+        function validateScoreValue(rawVal, item) {
+            if (rawVal === "" || rawVal === null || rawVal === undefined) {
+                return { valid: true, value: null, message: "" };
+            }
+            const trimmed = String(rawVal).trim();
+            if (!/^-?\d+(\.\d+)?$/.test(trimmed)) {
+                return { valid: false, value: null, message: "Chỉ nhập số hợp lệ" };
+            }
+            const num = Number(trimmed);
+            if (!Number.isFinite(num)) {
+                return { valid: false, value: null, message: "Số không hợp lệ" };
+            }
+            if (num < item.minScore || num > item.maxScore) {
+                return {
+                    valid: false,
+                    value: num,
+                    message: `Giới hạn ${item.minScore} đến ${item.maxScore}`
+                };
+            }
+            return { valid: true, value: num, message: "" };
+        }
+
+        function renderRubricSections(savedScores = {}) {
+            if (!rubricGroupsContainer) return;
+            rubricGroupsContainer.innerHTML = rubricSectionsData.map(sec => {
+                const bodyClass = sec.defaultOpen ? "rubric-group-body open" : "rubric-group-body";
+                const expanded = sec.defaultOpen ? "true" : "false";
+                const toggleText = sec.defaultOpen ? "− Thu gọn" : "+ Mở rộng";
+                const rowsHtml = sec.items.map(item => {
+                    const existing = savedScores[item.code];
+                    const valAttr = existing !== undefined && existing !== null ? `value="${escapeHtml(existing)}"` : "";
+                    return `
+                        <div class="rubric-row editable-row">
+                            <div class="rubric-code">${escapeHtml(item.code)}</div>
+                            <div class="rubric-content">
+                                <div>${escapeHtml(item.content)}</div>
+                                ${item.deduction ? `<div class="rubric-deduction">${escapeHtml(item.deduction)}</div>` : ""}
+                            </div>
+                            <div class="rubric-score">Quy định: ${escapeHtml(item.score)}</div>
+                            <div class="rubric-input-wrap">
+                                <label class="rubric-input-label" for="score-${escapeHtml(item.code)}">SV tự đánh giá</label>
+                                <input
+                                    type="number"
+                                    step="0.5"
+                                    min="${item.minScore}"
+                                    max="${item.maxScore}"
+                                    class="rubric-score-input"
+                                    id="score-${escapeHtml(item.code)}"
+                                    data-code="${escapeHtml(item.code)}"
+                                    data-min="${item.minScore}"
+                                    data-max="${item.maxScore}"
+                                    placeholder="Để trống"
+                                    ${valAttr}
+                                >
+                                <span class="rubric-input-hint" id="hint-${escapeHtml(item.code)}">Khoảng: ${item.minScore} .. ${item.maxScore}</span>
+                            </div>
+                            <div class="cvht-readonly-box" title="Chỉ hiển thị, không cho phép sinh viên chỉnh sửa">
+                                CVHT: —
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="rubric-group">
+                        <button
+                            type="button"
+                            class="rubric-group-toggle"
+                            aria-expanded="${expanded}"
+                            aria-controls="${escapeHtml(sec.id)}-body"
+                            data-rubric-toggle="${escapeHtml(sec.id)}"
+                        >
+                            <span class="rubric-group-title">${escapeHtml(sec.title)}</span>
+                            <span class="rubric-group-meta">
+                                <span class="rubric-max-badge">${escapeHtml(sec.maxLabel)}</span>
+                                <span class="rubric-toggle-state">${toggleText}</span>
+                            </span>
+                        </button>
+                        <div class="${bodyClass}" id="${escapeHtml(sec.id)}-body">
+                            ${rowsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            rubricGroupsContainer.querySelectorAll("[data-rubric-toggle]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = btn.getAttribute("data-rubric-toggle");
+                    const body = document.getElementById(`${id}-body`);
+                    if (!body) return;
+                    const isOpen = body.classList.toggle("open");
+                    btn.setAttribute("aria-expanded", String(isOpen));
+                    const stateSpan = btn.querySelector(".rubric-toggle-state");
+                    if (stateSpan) stateSpan.textContent = isOpen ? "− Thu gọn" : "+ Mở rộng";
+                });
+            });
+
+            const itemLookup = new Map();
+            rubricSectionsData.forEach(sec => sec.items.forEach(it => itemLookup.set(it.code, it)));
+
+            rubricGroupsContainer.querySelectorAll(".rubric-score-input").forEach(input => {
+                input.addEventListener("input", () => {
+                    const code = input.getAttribute("data-code");
+                    const item = itemLookup.get(code);
+                    const hint = document.getElementById(`hint-${code}`);
+                    if (!item) return;
+                    const check = validateScoreValue(input.value, item);
+                    if (!check.valid) {
+                        input.classList.add("invalid");
+                        if (hint) {
+                            hint.textContent = check.message;
+                            hint.classList.add("error");
+                        }
+                    } else {
+                        input.classList.remove("invalid");
+                        if (hint) {
+                            hint.textContent = `Khoảng: ${item.minScore} .. ${item.maxScore}`;
+                            hint.classList.remove("error");
+                        }
+                    }
+                    rubricStatus.textContent = "Có thay đổi chưa lưu.";
+                    rubricStatus.classList.remove("error");
+                });
+            });
+        }
+
+        renderRubricSections();
+
+        saveSelfScoresBtn.addEventListener("click", () => {
+            if (!activeStudentId) return;
+            const itemLookup = new Map();
+            rubricSectionsData.forEach(sec => sec.items.forEach(it => itemLookup.set(it.code, it)));
+
+            const inputs = rubricGroupsContainer.querySelectorAll(".rubric-score-input");
+            const scoresToSave = {};
+            let hasError = false;
+
+            inputs.forEach(input => {
+                const code = input.getAttribute("data-code");
+                const item = itemLookup.get(code);
+                const hint = document.getElementById(`hint-${code}`);
+                const check = validateScoreValue(input.value, item);
+                if (!check.valid) {
+                    hasError = true;
+                    input.classList.add("invalid");
+                    if (hint) {
+                        hint.textContent = check.message;
+                        hint.classList.add("error");
+                    }
+                } else {
+                    input.classList.remove("invalid");
+                    if (hint) {
+                        hint.textContent = `Khoảng: ${item.minScore} .. ${item.maxScore}`;
+                        hint.classList.remove("error");
+                    }
+                    if (check.value !== null) {
+                        scoresToSave[code] = check.value;
+                    }
+                }
+            });
+
+            if (hasError) {
+                rubricStatus.textContent = "Vui lòng kiểm tra lại các ô nhập điểm đang báo lỗi.";
+                rubricStatus.classList.add("error");
+                return;
+            }
+
+            try {
+                saveSelfScores(activeStudentId, scoresToSave);
+                rubricStatus.textContent = `Đã lưu điểm tự đánh giá cho MSSV ${activeStudentId} trên trình duyệt này.`;
+                rubricStatus.classList.remove("error");
+            } catch (err) {
+                rubricStatus.textContent = "Không thể lưu vào localStorage trên trình duyệt này.";
+                rubricStatus.classList.add("error");
+            }
+        });
+
+        clearSelfScoresBtn.addEventListener("click", () => {
+            if (!activeStudentId) return;
+            clearConfirmBox.classList.add("visible");
+        });
+
+        cancelClearBtn.addEventListener("click", () => {
+            clearConfirmBox.classList.remove("visible");
+        });
+
+        confirmClearBtn.addEventListener("click", () => {
+            if (!activeStudentId) return;
+            removeSelfScores(activeStudentId);
+            clearConfirmBox.classList.remove("visible");
+            renderRubricSections({});
+            rubricStatus.textContent = `Đã xóa điểm tự đánh giá của MSSV ${activeStudentId}.`;
+            rubricStatus.classList.remove("error");
+        });
+
+        exportPdfBtn.addEventListener("click", () => {
+            if (!activeStudentId) return;
+            printName.textContent = resName.textContent;
+            printId.textContent = resId.textContent;
+            window.print();
+        });
 
         function escapeHtml(text) {
             return String(text)
@@ -918,11 +1782,16 @@
         }
 
         function clearResultDOM() {
+            activeStudentId = null;
             resName.textContent = "-";
             resId.textContent = "-";
             resTotal.textContent = "0";
             historyTitle.textContent = "Lịch sử hoạt động";
             timelineList.innerHTML = "";
+            clearConfirmBox.classList.remove("visible");
+            rubricStatus.textContent = "Chưa có thay đổi chưa lưu.";
+            rubricStatus.classList.remove("error");
+            renderRubricSections({});
         }
 
         function syncClearButton() {
@@ -979,19 +1848,29 @@
         });
 
         function renderStudentResult(student) {
+            activeStudentId = student.id.toUpperCase();
             resName.textContent = student.name;
             resId.textContent = student.id;
             resTotal.textContent = student.total;
             historyTitle.textContent = `Lịch sử hoạt động (${student.codes.length} lượt)`;
+
+            const savedScores = loadSelfScores(activeStudentId);
+            renderRubricSections(savedScores);
+            clearConfirmBox.classList.remove("visible");
+            const savedCount = Object.keys(savedScores).length;
+            rubricStatus.textContent = savedCount > 0
+                ? `Đã tải ${savedCount} tiêu chí tự đánh giá đã lưu cho MSSV ${activeStudentId}.`
+                : "Chưa có điểm tự đánh giá nào được lưu cho MSSV này.";
+            rubricStatus.classList.remove("error");
 
             const items = student.codes.map(code => {
                 const act = activityMap.get(code);
                 if (!act) {
                     return {
                         code,
-                        date: "Chưa rõ",
+                        date: "-",
                         sortKey: "9999-99-99",
-                        name: "Hoạt động chưa có trong danh mục",
+                        name: "Hoạt động chưa cập nhật",
                         drl: "-",
                         pointText: "-",
                         pointValue: null
