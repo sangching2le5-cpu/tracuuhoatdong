@@ -779,6 +779,26 @@
             align-items: center;
         }
 
+        .rubric-row.group-header-row {
+            grid-template-columns: 78px 1fr;
+            background-color: #f1f6ff;
+            border-bottom: 1px solid var(--pastel-blue-border);
+            align-items: center;
+        }
+
+        .rubric-group-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .rubric-group-note {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-left: 0.45rem;
+        }
+
         .rubric-input-wrap {
             display: flex;
             flex-direction: column;
@@ -1476,11 +1496,24 @@
                 defaultOpen: true,
                 items: [
                     {
+                        isGroupHeader: true,
                         code: "I.1",
-                        content: "Vượt khó, phấn đấu trong học tập: I.1.1 Đi học đầy đủ, đúng giờ, nghiêm túc trong giờ học, có tài liệu, giáo trình môn học; I.1.2 Không vi phạm quy chế thi, kiểm tra.",
-                        deduction: "Thi lần 2: -1 điểm/môn (đối với SV rớt môn lần 1); Bị cấm thi: -2 điểm/môn; Không hoàn thành Tuần SHCD: -10 điểm; Vi phạm quy chế thi/kiểm tra: -5 điểm/lần.",
-                        score: "+5 / +6 điểm",
+                        content: "Vượt khó, phấn đấu trong học tập"
+                    },
+                    {
+                        code: "I.1.1",
+                        content: "Đi học đầy đủ, đúng giờ, nghiêm túc trong giờ học, có tài liệu, giáo trình môn học.",
+                        deduction: "Thi lần 2: -1 điểm/môn (đối với SV rớt môn lần 1); Bị cấm thi: -2 điểm/môn; Không hoàn thành Tuần SHCD: -10 điểm.",
+                        score: "+5 điểm",
                         minScore: -15,
+                        maxScore: 5
+                    },
+                    {
+                        code: "I.1.2",
+                        content: "Không vi phạm quy chế thi, kiểm tra.",
+                        deduction: "Mỗi lần vi phạm: -5 điểm.",
+                        score: "+6 điểm",
+                        minScore: -20,
                         maxScore: 6
                     },
                     {
@@ -1492,16 +1525,29 @@
                         maxScore: 10
                     },
                     {
+                        isGroupHeader: true,
                         code: "I.2",
-                        content: "Tham gia hội nghị, hội thảo: I.2.1 Báo cáo bài cấp khoa (+2 điểm); I.2.2 Báo cáo bài cấp trường (+3 điểm).",
+                        content: "Tham gia hội nghị, hội thảo"
+                    },
+                    {
+                        code: "I.2.1",
+                        content: "Tham gia báo cáo bài trong hội nghị, hội thảo, CLB chuyên ngành cấp khoa.",
                         deduction: "",
-                        score: "+2 / +3 điểm",
+                        score: "+2 điểm",
+                        minScore: 0,
+                        maxScore: 2
+                    },
+                    {
+                        code: "I.2.2",
+                        content: "Tham gia báo cáo bài trong hội nghị, hội thảo cấp trường.",
+                        deduction: "",
+                        score: "+3 điểm",
                         minScore: 0,
                         maxScore: 3
                     },
                     {
                         code: "I.3",
-                        content: "Tham gia nghiên cứu khoa học hoặc ý tưởng, sáng kiến được công nhận: cấp khoa +2 điểm; cấp trường trở lên +3 điểm.",
+                        content: "Có đề tài NCKH được công nhận; Tham gia NCKH hoặc ý tưởng, sáng kiến các cấp được công nhận (cấp khoa +2 điểm; cấp trường trở lên +3 điểm).",
                         deduction: "",
                         score: "Tối đa +3",
                         minScore: 0,
@@ -1557,7 +1603,7 @@
                     },
                     {
                         code: "II.4",
-                        content: "Tham gia đầy đủ sinh hoạt lớp, chi đoàn, CLB (CVHT và lớp xét theo tình hình SV cụ thể).",
+                        content: "Tham gia đầy đủ các buổi sinh hoạt lớp, Chi đoàn, CLB (CVHT và lớp xét theo tình hình SV cụ thể).",
                         deduction: "",
                         score: "+5 điểm",
                         minScore: 0,
@@ -1580,10 +1626,39 @@
                 defaultOpen: false,
                 items: [
                     {
+                        isGroupHeader: true,
                         code: "III.1",
-                        content: "Hoạt động thể thao, văn hóa, văn nghệ: Cấp khoa +6; Cấp trường +8; Cấp thành phố +10; Đạt giải từ cấp trường trở lên +10.",
+                        content: "Hoạt động thể thao, văn hóa, văn nghệ (tối đa 10 điểm)"
+                    },
+                    {
+                        code: "III.1.1",
+                        content: "Tham gia các hoạt động thể thao, VH–VN cấp khoa.",
                         deduction: "",
-                        score: "Tối đa +10",
+                        score: "+6 điểm",
+                        minScore: 0,
+                        maxScore: 6
+                    },
+                    {
+                        code: "III.1.2",
+                        content: "Tham gia các hoạt động thể thao, VH–VN cấp trường.",
+                        deduction: "",
+                        score: "+8 điểm",
+                        minScore: 0,
+                        maxScore: 8
+                    },
+                    {
+                        code: "III.1.3",
+                        content: "Tham gia các hoạt động thể thao, VH–VN cấp thành phố.",
+                        deduction: "",
+                        score: "+10 điểm",
+                        minScore: 0,
+                        maxScore: 10
+                    },
+                    {
+                        code: "III.1.4",
+                        content: "Tham gia các hoạt động thể thao, VH–VN đạt giải từ cấp trường trở lên.",
+                        deduction: "",
+                        score: "+10 điểm",
                         minScore: 0,
                         maxScore: 10
                     },
@@ -1628,10 +1703,47 @@
                         maxScore: 10
                     },
                     {
+                        isGroupHeader: true,
                         code: "IV.3",
-                        content: "Thành tích học tập, rèn luyện: Giấy khen cấp trường +10; Cấp TP/khu vực +15; Cấp TW/toàn quốc +20; Điểm TB học kỳ sau cao hơn học kỳ trước +20 (theo ghi chú 2); Kết nạp Đảng/đối tượng Đảng +20.",
+                        content: "Thành tích học tập, rèn luyện (tối đa 20 điểm)"
+                    },
+                    {
+                        code: "IV.3.1",
+                        content: "Giấy khen cấp Trường.",
                         deduction: "",
-                        score: "Tối đa +20",
+                        score: "+10 điểm",
+                        minScore: 0,
+                        maxScore: 10
+                    },
+                    {
+                        code: "IV.3.2",
+                        content: "Giấy khen/Bằng khen cấp thành phố/khu vực.",
+                        deduction: "",
+                        score: "+15 điểm",
+                        minScore: 0,
+                        maxScore: 15
+                    },
+                    {
+                        code: "IV.3.3",
+                        content: "Giấy khen/Bằng khen cấp TW/toàn quốc.",
+                        deduction: "",
+                        score: "+20 điểm",
+                        minScore: 0,
+                        maxScore: 20
+                    },
+                    {
+                        code: "IV.3.4",
+                        content: "Điểm trung bình học kỳ sau cao hơn học kỳ trước (theo ghi chú 2).",
+                        deduction: "",
+                        score: "+20 điểm",
+                        minScore: 0,
+                        maxScore: 20
+                    },
+                    {
+                        code: "IV.3.5",
+                        content: "Được kết nạp vào Đảng/đối tượng Đảng.",
+                        deduction: "",
+                        score: "+20 điểm",
                         minScore: 0,
                         maxScore: 20
                     }
@@ -1741,6 +1853,17 @@
                 const expanded = sec.defaultOpen ? "true" : "false";
                 const toggleText = sec.defaultOpen ? "− Thu gọn" : "+ Mở rộng";
                 const rowsHtml = sec.items.map(item => {
+                    if (item.isGroupHeader) {
+                        return `
+                            <div class="rubric-row group-header-row">
+                                <div class="rubric-code">${escapeHtml(item.code)}</div>
+                                <div class="rubric-group-label">
+                                    ${escapeHtml(item.content)}
+                                    <span class="rubric-group-note">(Tiêu đề nhóm – không nhập điểm)</span>
+                                </div>
+                            </div>
+                        `;
+                    }
                     const existing = savedScores[item.code];
                     const valAttr = existing !== undefined && existing !== null ? `value="${escapeHtml(existing)}"` : "";
                     return `
@@ -1810,7 +1933,9 @@
             });
 
             const itemLookup = new Map();
-            rubricSectionsData.forEach(sec => sec.items.forEach(it => itemLookup.set(it.code, it)));
+            rubricSectionsData.forEach(sec => sec.items.forEach(it => {
+                if (!it.isGroupHeader) itemLookup.set(it.code, it);
+            }));
 
             rubricGroupsContainer.querySelectorAll(".rubric-score-input").forEach(input => {
                 input.addEventListener("input", () => {
@@ -1843,7 +1968,9 @@
         saveSelfScoresBtn.addEventListener("click", () => {
             if (!activeStudentId) return;
             const itemLookup = new Map();
-            rubricSectionsData.forEach(sec => sec.items.forEach(it => itemLookup.set(it.code, it)));
+            rubricSectionsData.forEach(sec => sec.items.forEach(it => {
+                if (!it.isGroupHeader) itemLookup.set(it.code, it);
+            }));
 
             const inputs = rubricGroupsContainer.querySelectorAll(".rubric-score-input");
             const scoresToSave = {};
@@ -1914,7 +2041,9 @@
 
         function computeSelfSummary() {
             const itemLookup = new Map();
-            rubricSectionsData.forEach(sec => sec.items.forEach(it => itemLookup.set(it.code, it)));
+            rubricSectionsData.forEach(sec => sec.items.forEach(it => {
+                if (!it.isGroupHeader) itemLookup.set(it.code, it);
+            }));
 
             const sectionTotals = {
                 "muc-i": 0,
@@ -1930,6 +2059,7 @@
             rubricSectionsData.forEach(sec => {
                 let rawSecSum = 0;
                 sec.items.forEach(item => {
+                    if (item.isGroupHeader) return;
                     const input = document.getElementById(`score-${item.code}`);
                     const rawVal = input ? input.value : "";
                     if (rawVal === "" || rawVal === null || rawVal === undefined) {
